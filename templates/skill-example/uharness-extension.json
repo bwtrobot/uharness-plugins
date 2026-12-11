@@ -1,0 +1,24 @@
+{
+  "extensionId": "example-skill-template",
+  "extensionKind": "skill",
+  "displayName": "示例纯数据 Skill 模板",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "none_data_only",
+  "permissions": [],
+  "capabilities": [],
+  "capabilitySchemas": {},
+  "skills": [
+    "example-skill-template"
+  ],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

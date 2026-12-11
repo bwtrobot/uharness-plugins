@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+dist/*-bundle.zip
+dist/*-bundle.zip.sha256
+dist/release-index.json

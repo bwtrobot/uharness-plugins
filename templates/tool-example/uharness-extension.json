@@ -1,0 +1,40 @@
+{
+  "extensionId": "example-tool-calculator",
+  "extensionKind": "tool",
+  "displayName": "示例 Tool-Calling 工具扩展",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn"
+  ],
+  "capabilities": [
+    "example.evaluateExpression"
+  ],
+  "capabilitySchemas": {
+    "example.evaluateExpression": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "受控算术表达式"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

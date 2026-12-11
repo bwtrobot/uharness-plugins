@@ -1,0 +1,259 @@
+"""重算四类扩展（plugins / tools / mcps / skills）的 payload SHA-256、校验清单、打包 dist/*.zip 并生成 uHarness 兼容 index.json。"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+import zipfile
+
+DEFAULT_BASE_URL = "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist"
+CHUNK_BYTES = 1024 * 1024
+
+KIND_DIRECTORIES: dict[str, str] = {
+    "plugins": "plugin",
+    "tools": "tool",
+    "mcps": "mcp",
+    "skills": "skill",
+}
+ALLOWED_MANIFEST_FIELDS = frozenset(
+    {
+        "extensionId",
+        "extensionKind",
+        "displayName",
+        "version",
+        "hostApiVersion",
+        "trustTier",
+        "executionMode",
+        "permissions",
+        "capabilities",
+        "capabilitySchemas",
+        "skills",
+        "mcpServers",
+        "dependencies",
+        "integrity",
+        "signature",
+    }
+)
+ALLOWED_EXECUTION_MODES = frozenset({"none_data_only", "in_process_pure", "sandboxed_subprocess", "remote_mcp"})
+ALLOWED_MCP_TRANSPORTS = frozenset({"stdio", "sse", "streamable_http"})
+FORBIDDEN_SUFFIXES = frozenset(
+    {".py", ".pyc", ".pyo", ".sh", ".bash", ".zsh", ".so", ".dylib", ".dll", ".exe", ".bat", ".cmd", ".ps1"}
+)
+_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
+_SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+
+
+def validate_manifest(manifest: dict[str, object], *, expected_kind: str | None = None) -> None:
+    """按 uHarness ExtensionManifest 契约校验 plugin / tool / mcp / skill 四类清单。"""
+    unknown = set(manifest) - ALLOWED_MANIFEST_FIELDS
+    if unknown:
+        raise ValueError(f"清单包含不支持字段: {sorted(unknown)}")
+    ext_id = manifest.get("extensionId")
+    ext_kind = manifest.get("extensionKind")
+    version = manifest.get("version")
+    exec_mode = manifest.get("executionMode")
+    if not isinstance(ext_id, str) or not _ID_RE.fullmatch(ext_id):
+        raise ValueError(f"extensionId 格式无效: {ext_id!r}")
+    if expected_kind is not None and ext_kind != expected_kind:
+        raise ValueError(f"{ext_id}: extensionKind={ext_kind!r} 与目录分类 {expected_kind!r} 不一致")
+    if not isinstance(version, str) or not _SEMVER_RE.fullmatch(version):
+        raise ValueError(f"{ext_id}: version 必须是 SemVer: {version!r}")
+    if exec_mode not in ALLOWED_EXECUTION_MODES:
+        raise ValueError(f"{ext_id}: 不支持的 executionMode: {exec_mode!r}")
+
+    capabilities = manifest.get("capabilities", [])
+    schemas = manifest.get("capabilitySchemas", {})
+    skills = manifest.get("skills", [])
+    mcp_servers = manifest.get("mcpServers", [])
+    if not isinstance(capabilities, list) or not isinstance(schemas, dict) or not isinstance(skills, list) or not isinstance(mcp_servers, list):
+        raise ValueError(f"{ext_id}: capabilities/capabilitySchemas/skills/mcpServers 类型无效")
+
+    if ext_kind == "skill":
+        if not skills:
+            raise ValueError(f"{ext_id}: skill 必须声明非空 skills")
+        if exec_mode != "none_data_only":
+            raise ValueError(f"{ext_id}: 纯数据 skill 必须使用 executionMode='none_data_only'")
+    elif ext_kind == "tool":
+        if not capabilities:
+            raise ValueError(f"{ext_id}: tool 必须声明非空 capabilities")
+        for cap in capabilities:
+            schema = schemas.get(cap)
+            if not isinstance(schema, dict) or schema.get("type") != "object":
+                raise ValueError(f"{ext_id}: tool 能力 {cap!r} 必须提供根为 type='object' 的 capabilitySchemas")
+    elif ext_kind == "mcp":
+        _validate_mcp_manifest(ext_id, str(exec_mode), capabilities, schemas, mcp_servers)
+
+
+def _validate_mcp_manifest(
+    ext_id: str,
+    exec_mode: str,
+    capabilities: list[object],
+    schemas: dict[str, object],
+    mcp_servers: list[object],
+) -> None:
+    if not mcp_servers:
+        raise ValueError(f"{ext_id}: mcp 必须声明非空 mcpServers")
+    server_ids: set[str] = set()
+    transports: set[str] = set()
+    for srv in mcp_servers:
+        if not isinstance(srv, dict):
+            raise ValueError(f"{ext_id}: mcpServers 条目必须是对象")
+        sid = srv.get("serverId")
+        transport = srv.get("transport")
+        if not isinstance(sid, str) or not _ID_RE.fullmatch(sid) or sid in server_ids:
+            raise ValueError(f"{ext_id}: mcpServers.serverId 无效或重复: {sid!r}")
+        if transport not in ALLOWED_MCP_TRANSPORTS:
+            raise ValueError(f"{ext_id}: 不支持的 MCP transport: {transport!r}")
+        server_ids.add(sid)
+        transports.add(str(transport))
+        if transport == "stdio":
+            if not isinstance(srv.get("command"), str) or not str(srv.get("command")).strip():
+                raise ValueError(f"{ext_id}: stdio MCP 必须声明 command")
+        else:
+            url = srv.get("url")
+            if not isinstance(url, str) or not url.startswith("https://"):
+                raise ValueError(f"{ext_id}: 远端 MCP 必须使用 HTTPS URL")
+            parsed = urlsplit(url)
+            if parsed.username is not None or parsed.password is not None:
+                raise ValueError(f"{ext_id}: 远端 MCP URL 禁止 userinfo")
+    if "stdio" in transports and exec_mode != "sandboxed_subprocess":
+        raise ValueError(f"{ext_id}: stdio MCP 必须使用 executionMode='sandboxed_subprocess'")
+    if transports <= {"sse", "streamable_http"} and exec_mode != "remote_mcp":
+        raise ValueError(f"{ext_id}: 远端 MCP 必须使用 executionMode='remote_mcp'")
+    for cap in capabilities:
+        if not isinstance(cap, str) or not any(cap.startswith(f"mcp.{sid}.") and cap.removeprefix(f"mcp.{sid}.").strip() for sid in server_ids):
+            raise ValueError(f"{ext_id}: MCP 能力名必须匹配 mcp.<serverId>.<toolName>: {cap!r}")
+        schema = schemas.get(cap)
+        if not isinstance(schema, dict) or schema.get("type") != "object":
+            raise ValueError(f"{ext_id}: MCP 能力 {cap!r} 必须提供根为 type='object' 的 capabilitySchemas")
+
+
+def compute_payload_sha256(extension_dir: Path) -> str:
+    """按与 uHarness ExtensionStore._payload_sha256 完全一致的 1 MiB 流式口径计算载荷摘要。"""
+    digest = hashlib.sha256()
+    rel_paths: list[Path] = []
+    for current_root, directory_names, file_names in os.walk(extension_dir, followlinks=False):
+        current = Path(current_root)
+        for directory_name in directory_names:
+            if (current / directory_name).is_symlink():
+                raise ValueError(f"禁止符号链接目录: {current / directory_name}")
+        for file_name in file_names:
+            if file_name == "uharness-extension.json":
+                continue
+            path = current / file_name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"只能包含普通文件: {path}")
+            rel = path.relative_to(extension_dir)
+            suffix = path.suffix.lower()
+            if suffix in FORBIDDEN_SUFFIXES:
+                raise ValueError(f"禁止携带可执行脚本或原生库: {rel.as_posix()}")
+            if suffix == ".whl" and (len(rel.parts) < 2 or rel.parts[0] != "wheels"):
+                raise ValueError(f".whl 仅允许位于 wheels/ 子目录: {rel.as_posix()}")
+            rel_paths.append(rel)
+    for relative_path in sorted(rel_paths):
+        digest.update(relative_path.as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        with (extension_dir / relative_path).open("rb") as handle:
+            while chunk := handle.read(CHUNK_BYTES):
+                digest.update(chunk)
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def pack_extension(extension_dir: Path, dist_dir: Path, *, expected_kind: str) -> tuple[dict[str, object], Path, str]:
+    manifest_path = extension_dir / "uharness-extension.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    validate_manifest(manifest, expected_kind=expected_kind)
+    payload_sha256 = compute_payload_sha256(extension_dir)
+    manifest["integrity"] = {"sha256": payload_sha256}
+    manifest["signature"] = {"algorithm": "sha256-digest", "value": payload_sha256}
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    dist_dir.mkdir(parents=True, exist_ok=True)
+    archive_name = f"{manifest['extensionId']}-{manifest['version']}.zip"
+    archive_path = dist_dir / archive_name
+    with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(manifest_path, "uharness-extension.json")
+        for path in sorted(extension_dir.rglob("*")):
+            if path.is_file() and path != manifest_path:
+                archive.write(path, path.relative_to(extension_dir).as_posix())
+    file_digest = hashlib.sha256()
+    with archive_path.open("rb") as handle:
+        while chunk := handle.read(CHUNK_BYTES):
+            file_digest.update(chunk)
+    return manifest, archive_path, file_digest.hexdigest()
+
+
+def validate_templates(repo_root: Path) -> int:
+    templates_dir = repo_root / "templates"
+    if not templates_dir.is_dir():
+        return 0
+    count = 0
+    for item in sorted(p for p in templates_dir.iterdir() if p.is_dir()):
+        manifest_path = item / "uharness-extension.json"
+        if not manifest_path.is_file():
+            continue
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        validate_manifest(manifest, expected_kind=None)
+        count += 1
+    return count
+
+
+def build_repository(repo_root: Path, *, index_version: int, valid_days: int, base_url: str) -> Path:
+    dist_dir = repo_root / "dist"
+    entries: list[dict[str, object]] = []
+    seen_ids: set[str] = set()
+    for dir_name, expected_kind in KIND_DIRECTORIES.items():
+        category_dir = repo_root / dir_name
+        if not category_dir.is_dir():
+            continue
+        for ext_dir in sorted(p for p in category_dir.iterdir() if p.is_dir()):
+            if not (ext_dir / "uharness-extension.json").is_file():
+                continue
+            manifest, archive_path, artifact_sha256 = pack_extension(ext_dir, dist_dir, expected_kind=expected_kind)
+            ext_id = str(manifest["extensionId"])
+            if ext_id in seen_ids:
+                raise ValueError(f"跨分类出现重复 extensionId: {ext_id}")
+            seen_ids.add(ext_id)
+            entries.append(
+                {
+                    "manifest": manifest,
+                    "artifactUrl": f"{base_url.rstrip('/')}/{archive_path.name}",
+                    "artifactSha256": artifact_sha256,
+                }
+            )
+    expires_at = (datetime.now(timezone.utc) + timedelta(days=valid_days)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    index_payload = {
+        "indexVersion": index_version,
+        "expiresAt": expires_at,
+        "extensions": entries,
+    }
+    index_path = repo_root / "index.json"
+    index_path.write_text(json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return index_path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="构建 uharness-plugins 四类扩展（plugins/tools/mcps/skills）制品与 index.json")
+    parser.add_argument("--index-version", type=int, default=1)
+    parser.add_argument("--valid-days", type=int, default=365)
+    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    parser.add_argument("--validate-templates", action="store_true", help="同步校验 templates/ 下全部示例清单")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    index_path = build_repository(root, index_version=args.index_version, valid_days=args.valid_days, base_url=args.base_url)
+    print(f"已生成官方插件索引（覆盖 plugins/tools/mcps/skills）：{index_path}")
+    if args.validate_templates:
+        checked = validate_templates(root)
+        print(f"模板清单校验通过：{checked} 项")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

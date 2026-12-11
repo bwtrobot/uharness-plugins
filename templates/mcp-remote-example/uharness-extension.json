@@ -1,0 +1,50 @@
+{
+  "extensionId": "example-mcp-remote",
+  "extensionKind": "mcp",
+  "displayName": "示例远端 HTTPS MCP 扩展",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "remote_mcp",
+  "permissions": [
+    "network_egress"
+  ],
+  "capabilities": [
+    "mcp.knowledge-api.query"
+  ],
+  "capabilitySchemas": {
+    "mcp.knowledge-api.query": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "topK": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [
+    {
+      "serverId": "knowledge-api",
+      "transport": "streamable_http",
+      "url": "https://mcp.example.com/v1/stream"
+    }
+  ],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "extensionId": "uharness-decision-guide",
+  "extensionKind": "skill",
+  "displayName": "uHarness 决策与插件排障指南",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "none_data_only",
+  "permissions": [],
+  "capabilities": [],
+  "capabilitySchemas": {},
+  "skills": [
+    "uharness-decision-guide"
+  ],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "25555c0fbdd59475a1a624ea77085fe599fc8cb76603632d791b4b43b15bca45"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "25555c0fbdd59475a1a624ea77085fe599fc8cb76603632d791b4b43b15bca45"
+  }
+}

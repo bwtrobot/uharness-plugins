@@ -1,0 +1,50 @@
+{
+  "extensionId": "example-mcp-stdio",
+  "extensionKind": "mcp",
+  "displayName": "示例本地 stdio MCP 扩展",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "mcp.docs-local.search"
+  ],
+  "capabilitySchemas": {
+    "mcp.docs-local.search": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [
+    {
+      "serverId": "docs-local",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "-m",
+        "example_mcp_server"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

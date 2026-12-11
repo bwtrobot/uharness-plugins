@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1",
+  "adapter": "laya_local_sandbox",
+  "modelSlug": "laya-0.5-plus",
+  "modelRepo": "convaiinnovations/laya-0.5-plus",
+  "displayModelName": "laya0.5+",
+  "defaultConfidenceThreshold": 0.7,
+  "requestTimeoutMs": 8000,
+  "maxLineBytes": 65536,
+  "supportedDevices": [
+    "auto",
+    "cuda",
+    "rocm",
+    "mps",
+    "tpu",
+    "cpu"
+  ],
+  "defaultDeviceMode": "auto",
+  "supportedPrecisionModes": [
+    "fp8_auto",
+    "fp8",
+    "int8",
+    "fp16",
+    "bf16",
+    "fp32"
+  ],
+  "defaultPrecisionMode": "fp8_auto",
+  "preferredDtypeByDevice": {
+    "cuda": "fp16",
+    "rocm": "fp16",
+    "mps": "fp16",
+    "tpu": "bf16",
+    "cpu": "int8"
+  },
+  "bundledWeightsSubdir": "weights",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "laya",
+    "torch",
+    "transformers",
+    "safetensors"
+  ],
+  "questionSchema": {
+    "routeActions": [
+      "direct_answer",
+      "single_tool",
+      "multi_step_plan"
+    ],
+    "promptTemplate": "Classify user request into one System 1 routing decision."
+  }
+}
