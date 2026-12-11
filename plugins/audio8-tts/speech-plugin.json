@@ -3,10 +3,10 @@
   "adapter": "audio8_local_sandbox",
   "role": "tts",
   "modelSlug": "audio8-tts",
-  "modelRepo": "bwtrobot/audio8-tts",
-  "displayModelName": "Audio8 TTS",
-  "requestTimeoutMs": 15000,
-  "maxLineBytes": 65536,
+  "modelRepo": "stephvax/audio8-tts-realistic-0.6b-onnx-int4",
+  "displayModelName": "Audio8 TTS 0.6B (ONNX INT4)",
+  "requestTimeoutMs": 120000,
+  "maxLineBytes": 524288,
   "supportedDevices": [
     "auto",
     "cuda",
@@ -17,6 +17,8 @@
   ],
   "defaultDeviceMode": "auto",
   "supportedPrecisionModes": [
+    "fp4_auto",
+    "fp4",
     "fp8_auto",
     "fp8",
     "int8",
@@ -24,23 +26,26 @@
     "bf16",
     "fp32"
   ],
-  "defaultPrecisionMode": "fp8_auto",
+  "defaultPrecisionMode": "fp4_auto",
   "preferredDtypeByDevice": {
     "cuda": "fp16",
     "rocm": "fp16",
     "mps": "fp16",
     "tpu": "bf16",
-    "cpu": "int8"
+    "cpu": "fp4"
   },
   "bundledWeightsSubdir": "weights",
   "bundledWheelsSubdir": "wheels",
   "runtimeDeps": [
-    "audio8",
-    "torch",
-    "torchaudio",
+    "onnxruntime",
+    "tokenizers",
+    "numpy",
     "soundfile",
-    "transformers",
-    "safetensors",
-    "accelerate"
+    "huggingface-hub",
+    "modelscope",
+    "onnx",
+    "onnx-ir",
+    "torch",
+    "transformers>=4.57.0,<5"
   ]
 }

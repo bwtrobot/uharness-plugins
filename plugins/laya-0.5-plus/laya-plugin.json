@@ -2,11 +2,11 @@
   "schemaVersion": "1",
   "adapter": "laya_local_sandbox",
   "modelSlug": "laya-0.5-plus",
-  "modelRepo": "convaiinnovations/laya-0.5-plus",
+  "modelRepo": "convaiinnovations/laya",
   "displayModelName": "laya0.5+",
   "defaultConfidenceThreshold": 0.7,
-  "requestTimeoutMs": 8000,
-  "maxLineBytes": 65536,
+  "requestTimeoutMs": 60000,
+  "maxLineBytes": 524288,
   "supportedDevices": [
     "auto",
     "cuda",
@@ -17,6 +17,8 @@
   ],
   "defaultDeviceMode": "auto",
   "supportedPrecisionModes": [
+    "fp4_auto",
+    "fp4",
     "fp8_auto",
     "fp8",
     "int8",
@@ -24,21 +26,24 @@
     "bf16",
     "fp32"
   ],
-  "defaultPrecisionMode": "fp8_auto",
+  "defaultPrecisionMode": "fp4_auto",
   "preferredDtypeByDevice": {
     "cuda": "fp16",
     "rocm": "fp16",
     "mps": "fp16",
     "tpu": "bf16",
-    "cpu": "int8"
+    "cpu": "fp4"
   },
   "bundledWeightsSubdir": "weights",
   "bundledWheelsSubdir": "wheels",
   "runtimeDeps": [
     "laya",
+    "onnxruntime",
     "torch",
     "transformers",
-    "safetensors"
+    "safetensors",
+    "huggingface-hub",
+    "modelscope"
   ],
   "questionSchema": {
     "routeActions": [

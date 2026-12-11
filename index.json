@@ -1,6 +1,6 @@
 {
-  "indexVersion": 3,
-  "expiresAt": "2027-12-11T10:50:37Z",
+  "indexVersion": 5,
+  "expiresAt": "2027-12-11T16:34:26Z",
   "extensions": [
     {
       "manifest": {
@@ -23,15 +23,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "28f232b3f63103231039b72ca77109f80173c5eea21ac038c5b611b22131b9d1"
+          "sha256": "015d31bdaaf0e9bf4b62c58128bd70019e52b4de744ebbaf645e942c986e5d2f"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "28f232b3f63103231039b72ca77109f80173c5eea21ac038c5b611b22131b9d1"
+          "value": "015d31bdaaf0e9bf4b62c58128bd70019e52b4de744ebbaf645e942c986e5d2f"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "345b75760c892d85228bb44d5180cb872f26628e2dcb0890e68daf6713c61c1a"
+      "artifactSha256": "7453a2fa268cee872ea0e6620bbf7e906e966f5b79be9edd7be85f1631a646fe"
     },
     {
       "manifest": {
@@ -54,15 +54,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "b04782069d37860eb8e87c7cad4823791d397783f3d6cafd97626c48af92cf6f"
+          "sha256": "368e4b61ac3f7605fecf8c6bcb81e55ff96adb4cf615511222cb8856c859a274"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "b04782069d37860eb8e87c7cad4823791d397783f3d6cafd97626c48af92cf6f"
+          "value": "368e4b61ac3f7605fecf8c6bcb81e55ff96adb4cf615511222cb8856c859a274"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "992b152ba8d37a80dc6ea1e68d3fcd6d8834f6d955bf611f4cce0661a21681e4"
+      "artifactSha256": "07a7a303b71f4fdc6b63602b6cabe8fe2fea403e99ae650a0f73f47edf0bc5c4"
     },
     {
       "manifest": {
@@ -85,15 +85,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "0068f0ccaf4011901b1fe84caaa4cce1663585abf6540f02498b7a09d4f75e10"
+          "sha256": "fafd5280974d28466940ed3b745216bc9e52be579e62ab5b50f2538843d99ed2"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "0068f0ccaf4011901b1fe84caaa4cce1663585abf6540f02498b7a09d4f75e10"
+          "value": "fafd5280974d28466940ed3b745216bc9e52be579e62ab5b50f2538843d99ed2"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "8fc2e6e533451df58ee6d5ed5a066bff305607af595636ec4596d786eef8a151"
+      "artifactSha256": "35b61a89b99ee444d2c49baa6de4663ba4d5f31bec424baf2e03c16ddbbe5772"
     },
     {
       "manifest": {
@@ -116,15 +116,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "255a2f7e1b64c8e996261109b7eb935b203260b7f3ed99b8a3070db47257a4f6"
+          "sha256": "330509526c1fb00e6b6e42e5350a4509a7144995135cd341ce5984e5352552d9"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "255a2f7e1b64c8e996261109b7eb935b203260b7f3ed99b8a3070db47257a4f6"
+          "value": "330509526c1fb00e6b6e42e5350a4509a7144995135cd341ce5984e5352552d9"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "65cd0e7ab83b83264345e9489c69d28b00f761952144c0e97f214532dc4b4cb8"
+      "artifactSha256": "610da3e18e0ca671309a0156c532232e2bb291c53ab5612c8e63dd579a25781f"
     },
     {
       "manifest": {
@@ -152,7 +152,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "289768b12fa1f6abcf66a8763fa99b7a1636ebb111e5231b5e83155cd5c9da8f"
+      "artifactSha256": "2a79f293de7ba17d8e4cf5ee504f18589e27712744ec82710582dbc5f79b4359"
     }
   ]
 }

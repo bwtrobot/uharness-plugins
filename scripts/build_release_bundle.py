@@ -1,8 +1,4 @@
-"""流式打包包含本地模型权重（与可选离线 wheels/）的自包含 Release zip，并生成 Release index.json。
-
-注意：大体积模型权重（300MB–1GB+）绝不提交至 git 历史，本脚本仅生成本地 dist/*-bundle.zip 供上传至
-GitHub Release 资产或 HTTPS 对象存储，并输出兼容 uHarness IndexExtensionSource / GitHubReleaseSource 的索引与摘要。
-"""
+"""流式打包包含本地模型权重（与可选离线 wheels/）的自包含 Release zip，并生成 Release index.json。"""
 
 from __future__ import annotations
 
@@ -19,13 +15,15 @@ DEFAULT_RELEASE_BASE_URL = "https://github.com/bwtrobot/uharness-plugins/release
 FORBIDDEN_SUFFIXES = frozenset(
     {".py", ".pyc", ".pyo", ".sh", ".bash", ".zsh", ".so", ".dylib", ".dll", ".exe", ".bat", ".cmd", ".ps1"}
 )
-UNCOMPRESSED_SUFFIXES = frozenset({".safetensors", ".onnx", ".bin", ".pt", ".pth", ".gguf", ".npz", ".whl"})
+UNCOMPRESSED_SUFFIXES = frozenset({".safetensors", ".onnx", ".onnx_data", ".data", ".bin", ".pt", ".pth", ".gguf", ".npz", ".whl"})
+DESCRIPTOR_FILENAMES = ("decision-plugin.json", "laya-plugin.json", "speech-plugin.json")
 
 
-def _iter_regular_files(root: Path, prefix: str) -> list[tuple[str, Path]]:
+def _iter_regular_files(root: Path, prefix: str, *, wheels_subdir: str = "wheels") -> list[tuple[str, Path]]:
     items: list[tuple[str, Path]] = []
     if root.is_symlink() or not root.is_dir():
         raise ValueError(f"目录无效或为符号链接: {root}")
+    wheels_prefix = wheels_subdir.strip().strip("/") or "wheels"
     for current_root, dir_names, file_names in os.walk(root, followlinks=False):
         current = Path(current_root)
         for d in dir_names:
@@ -42,10 +40,35 @@ def _iter_regular_files(root: Path, prefix: str) -> list[tuple[str, Path]]:
             suffix = path.suffix.lower()
             if suffix in FORBIDDEN_SUFFIXES:
                 raise ValueError(f"自包含发布包禁止携带可执行脚本或原生库: {arc_name}")
-            if suffix == ".whl" and not arc_name.startswith("wheels/"):
-                raise ValueError(f"wheel 仅允许位于 wheels/ 子目录: {arc_name}")
+            if suffix == ".whl" and not arc_name.startswith(f"{wheels_prefix}/"):
+                raise ValueError(f"wheel 仅允许位于 {wheels_prefix}/ 子目录: {arc_name}")
             items.append((arc_name, path))
     return items
+
+
+def _read_descriptor_subdirs(plugin_dir: Path) -> tuple[str, str]:
+    for name in DESCRIPTOR_FILENAMES:
+        path = plugin_dir / name
+        if path.is_file() and not path.is_symlink():
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                w_sub = str(raw.get("bundledWeightsSubdir") or "weights").strip().strip("/") or "weights"
+                wh_sub = str(raw.get("bundledWheelsSubdir") or "wheels").strip().strip("/") or "wheels"
+                return w_sub, wh_sub
+    return "weights", "wheels"
+
+
+def _merge_unique_entries(base_entries: list[tuple[str, Path]], extra_entries: list[tuple[str, Path]]) -> list[tuple[str, Path]]:
+    merged: dict[str, Path] = {}
+    for arc_name, path in base_entries:
+        if arc_name in merged:
+            raise ValueError(f"插件目录内出现重复归档路径: {arc_name}")
+        merged[arc_name] = path
+    for arc_name, path in extra_entries:
+        if arc_name in merged and merged[arc_name].resolve() != path.resolve():
+            raise ValueError(f"归档路径重复且来源冲突（请勿同时在插件目录与外部参数提供同名文件）: {arc_name}")
+        merged[arc_name] = path
+    return sorted(merged.items(), key=lambda item: item[0])
 
 
 def _stream_payload_sha256(entries: list[tuple[str, Path]]) -> str:
@@ -86,11 +109,14 @@ def build_release_bundle(
     if not manifest_path.is_file():
         raise ValueError(f"插件目录缺少 uharness-extension.json: {plugin_dir}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    entries = _iter_regular_files(plugin_dir, "")
+    weights_subdir, wheels_subdir = _read_descriptor_subdirs(plugin_dir)
+    base_entries = _iter_regular_files(plugin_dir, "", wheels_subdir=wheels_subdir)
+    extra_entries: list[tuple[str, Path]] = []
     if weights_dir is not None:
-        entries.extend(_iter_regular_files(weights_dir, "weights"))
+        extra_entries.extend(_iter_regular_files(weights_dir, weights_subdir, wheels_subdir=wheels_subdir))
     if wheels_dir is not None:
-        entries.extend(_iter_regular_files(wheels_dir, "wheels"))
+        extra_entries.extend(_iter_regular_files(wheels_dir, wheels_subdir, wheels_subdir=wheels_subdir))
+    entries = _merge_unique_entries(base_entries, extra_entries)
 
     payload_sha256 = _stream_payload_sha256(entries)
     bundle_manifest = dict(manifest)
@@ -102,7 +128,7 @@ def build_release_bundle(
     archive_path = dist_dir / archive_name
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
         archive.writestr("uharness-extension.json", json.dumps(bundle_manifest, ensure_ascii=False, indent=2) + "\n")
-        for arc_name, path in sorted(entries, key=lambda item: item[0]):
+        for arc_name, path in entries:
             compress = zipfile.ZIP_STORED if path.suffix.lower() in UNCOMPRESSED_SUFFIXES else zipfile.ZIP_DEFLATED
             archive.write(path, arc_name, compress_type=compress)
 
@@ -116,35 +142,25 @@ def build_release_bundle(
     }
 
 
-KIND_DIR_MAP = {
-    "plugin": "plugins",
-    "tool": "tools",
-    "mcp": "mcps",
-    "skill": "skills",
-}
+KIND_DIR_MAP = {"plugin": "plugins", "tool": "tools", "mcp": "mcps", "skill": "skills"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="流式构建含模型权重/离线 wheels 的 uHarness 自包含扩展 Release zip")
-    parser.add_argument("--kind", choices=("plugin", "tool", "mcp", "skill"), default="plugin", help="扩展分类目录")
-    parser.add_argument("--plugin", required=True, help="对应分类目录下的扩展目录名（如 laya-multilingual）")
-    parser.add_argument("--weights-dir", type=Path, default=None, help="可选本地预置模型权重目录路径（打入 weights/）")
-    parser.add_argument("--wheels-dir", type=Path, default=None, help="可选离线 wheel 目录路径（打入 wheels/）")
-    parser.add_argument("--release-base-url", default=DEFAULT_RELEASE_BASE_URL, help="GitHub Release 或 HTTPS 对象存储前缀 URL")
-    parser.add_argument("--index-version", type=int, default=2)
+    parser.add_argument("--kind", choices=("plugin", "tool", "mcp", "skill"), default="plugin")
+    parser.add_argument("--plugin", required=True)
+    parser.add_argument("--weights-dir", type=Path, default=None)
+    parser.add_argument("--wheels-dir", type=Path, default=None)
+    parser.add_argument("--release-base-url", default=DEFAULT_RELEASE_BASE_URL)
+    parser.add_argument("--index-version", type=int, default=5)
     parser.add_argument("--valid-days", type=int, default=365)
-    parser.add_argument("--output-index", type=Path, default=None, help="可选输出 Release 索引 JSON 路径")
+    parser.add_argument("--output-index", type=Path, default=None)
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parents[1]
     plugin_dir = repo_root / KIND_DIR_MAP[args.kind] / args.plugin
-    dist_dir = repo_root / "dist"
     result = build_release_bundle(
-        plugin_dir,
-        args.weights_dir,
-        dist_dir,
-        wheels_dir=args.wheels_dir,
-        release_base_url=args.release_base_url,
+        plugin_dir, args.weights_dir, repo_root / "dist", wheels_dir=args.wheels_dir, release_base_url=args.release_base_url
     )
     print(f"已流式生成自包含发布包：{result['archivePath']}")
     print(f"artifactSha256: {result['artifactSha256']}")
@@ -153,13 +169,7 @@ def main() -> int:
         index_payload = {
             "indexVersion": args.index_version,
             "expiresAt": expires_at,
-            "extensions": [
-                {
-                    "manifest": result["manifest"],
-                    "artifactUrl": result["artifactUrl"],
-                    "artifactSha256": result["artifactSha256"],
-                }
-            ],
+            "extensions": [{"manifest": result["manifest"], "artifactUrl": result["artifactUrl"], "artifactSha256": result["artifactSha256"]}],
         }
         args.output_index.parent.mkdir(parents=True, exist_ok=True)
         args.output_index.write_text(json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

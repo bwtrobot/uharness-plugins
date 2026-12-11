@@ -45,6 +45,18 @@ ALLOWED_MCP_TRANSPORTS = frozenset({"stdio", "sse", "streamable_http"})
 FORBIDDEN_SUFFIXES = frozenset(
     {".py", ".pyc", ".pyo", ".sh", ".bash", ".zsh", ".so", ".dylib", ".dll", ".exe", ".bat", ".cmd", ".ps1"}
 )
+ALLOWED_RUNTIME_PACKAGES = frozenset(
+    {
+        "laya", "torch", "transformers", "safetensors", "onnxruntime", "onnxruntime-silicon",
+        "onnx", "onnx-ir", "tokenizers", "numpy", "mlx", "audio8", "torchaudio", "soundfile",
+        "scipy", "librosa", "sentencepiece", "einops", "accelerate", "huggingface-hub",
+        "modelscope", "vegaml", "cryptography", "protobuf",
+    }
+)
+_PEP508_WHITELIST_RE = re.compile(
+    r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]{0,63})"
+    r"(?P<spec>(?:(?:==|!=|>=|<=|>|<|~=|===)[A-Za-z0-9.*_+!-]+)(?:,(?:==|!=|>=|<=|>|<|~=|===)[A-Za-z0-9.*_+!-]+)*)?$"
+)
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 _SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 
@@ -166,10 +178,46 @@ def compute_payload_sha256(extension_dir: Path) -> str:
     return digest.hexdigest()
 
 
+def _validate_plugin_descriptors(extension_dir: Path, manifest: dict[str, object]) -> None:
+    ext_id = str(manifest.get("extensionId") or "")
+    caps = set(manifest.get("capabilities") or ())
+    desc_files = [extension_dir / name for name in ("decision-plugin.json", "laya-plugin.json", "speech-plugin.json") if (extension_dir / name).is_file()]
+    if not desc_files:
+        return
+    if len(desc_files) > 1:
+        raise ValueError(f"{ext_id}: 不允许同时包含多个决策/语音插件描述符")
+    raw = json.loads(desc_files[0].read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{ext_id}: 描述符必须是 JSON 对象")
+    slug = raw.get("modelSlug")
+    if not isinstance(slug, str) or ".." in slug or not _ID_RE.fullmatch(slug):
+        raise ValueError(f"{ext_id}: modelSlug 格式无效: {slug!r}")
+    if desc_files[0].name == "speech-plugin.json":
+        role = str(raw.get("role") or "").strip().lower()
+        expected_cap = "speech.recognize" if role == "asr" else ("speech.synthesize" if role == "tts" else "")
+        if not expected_cap or expected_cap not in caps or any(c.startswith("decision.") for c in caps):
+            raise ValueError(f"{ext_id}: speech-plugin.json role={role!r} 与 capabilities={sorted(caps)} 不匹配")
+    elif "decision.route" not in caps or any(c.startswith("speech.") for c in caps):
+        raise ValueError(f"{ext_id}: 决策插件必须声明 decision.route 且禁止混入 speech.*")
+    deps = raw.get("runtimeDeps") or []
+    if not isinstance(deps, list):
+        raise ValueError(f"{ext_id}: runtimeDeps 必须是数组")
+    for dep in deps:
+        spec = str(dep).strip()
+        match = _PEP508_WHITELIST_RE.fullmatch(spec) if spec and not spec.startswith("-") and "://" not in spec else None
+        if match is None:
+            raise ValueError(f"{ext_id}: runtimeDeps 包含非法依赖: {dep!r}")
+        pkg = re.sub(r"[-_.]+", "-", match.group("name")).lower()
+        if pkg not in ALLOWED_RUNTIME_PACKAGES:
+            raise ValueError(f"{ext_id}: runtimeDeps 包含未授权包名: {pkg}")
+
+
 def pack_extension(extension_dir: Path, dist_dir: Path, *, expected_kind: str) -> tuple[dict[str, object], Path, str]:
     manifest_path = extension_dir / "uharness-extension.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     validate_manifest(manifest, expected_kind=expected_kind)
+    if expected_kind == "plugin":
+        _validate_plugin_descriptors(extension_dir, manifest)
     payload_sha256 = compute_payload_sha256(extension_dir)
     manifest["integrity"] = {"sha256": payload_sha256}
     manifest["signature"] = {"algorithm": "sha256-digest", "value": payload_sha256}

@@ -3,10 +3,10 @@
   "adapter": "audio8_local_sandbox",
   "role": "asr",
   "modelSlug": "audio8-asr",
-  "modelRepo": "bwtrobot/audio8-asr",
-  "displayModelName": "Audio8 ASR",
-  "requestTimeoutMs": 15000,
-  "maxLineBytes": 65536,
+  "modelRepo": "Edge0/ark-asr-0.6b-int8-onnx",
+  "displayModelName": "Audio8 / ARK-ASR 0.6B (ONNX INT8)",
+  "requestTimeoutMs": 120000,
+  "maxLineBytes": 524288,
   "supportedDevices": [
     "auto",
     "cuda",
@@ -17,6 +17,8 @@
   ],
   "defaultDeviceMode": "auto",
   "supportedPrecisionModes": [
+    "fp4_auto",
+    "fp4",
     "fp8_auto",
     "fp8",
     "int8",
@@ -24,7 +26,7 @@
     "bf16",
     "fp32"
   ],
-  "defaultPrecisionMode": "fp8_auto",
+  "defaultPrecisionMode": "fp4_auto",
   "preferredDtypeByDevice": {
     "cuda": "fp16",
     "rocm": "fp16",
@@ -35,12 +37,15 @@
   "bundledWeightsSubdir": "weights",
   "bundledWheelsSubdir": "wheels",
   "runtimeDeps": [
-    "audio8",
-    "torch",
-    "torchaudio",
+    "onnxruntime",
+    "tokenizers",
+    "numpy",
     "soundfile",
-    "transformers",
-    "safetensors",
-    "accelerate"
+    "huggingface-hub",
+    "modelscope",
+    "onnx",
+    "onnx-ir",
+    "torch",
+    "transformers>=4.57.0,<5"
   ]
 }
