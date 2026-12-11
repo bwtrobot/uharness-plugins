@@ -8,7 +8,9 @@
 uharness-plugins/
 ├── plugins/                     extensionKind="plugin"（本地决策模型/多模态/领域综合插件）
 │   ├── laya-multilingual/
-│   └── laya-0.5-plus/
+│   ├── laya-0.5-plus/
+│   ├── audio8-asr/
+│   └── audio8-tts/
 ├── tools/                       extensionKind="tool"（Tool-Calling 工具扩展，声明 capabilities + capabilitySchemas）
 ├── mcps/                        extensionKind="mcp"（MCP 服务器扩展，支持 stdio 沙箱与远端 HTTPS sse/streamable_http）
 ├── skills/                      extensionKind="skill"（纯数据渐进式技能包，executionMode="none_data_only"）
@@ -27,6 +29,8 @@ uharness-plugins/
 | --- | --- | --- | --- | --- |
 | `laya-multilingual` | `plugin` | `sandboxed_subprocess` | **即装即用**（`0241`/`0242`） | 322M 多语言 System 1 决策插件，默认 `fp8_auto`，只读无网 OS 沙箱 |
 | `laya-0.5-plus` | `plugin` | `sandboxed_subprocess` | **即装即用**（`0241`/`0242`） | 多步路由 System 1 决策插件，默认 `fp8_auto`，只读无网 OS 沙箱 |
+| `audio8-asr` | `plugin` | `sandboxed_subprocess` | **沙箱识别就绪**（`025`，真机权重按需装配） | Audio8 本地语音识别（`speech.recognize`），只读挂载 `audio-artifacts/`，默认 `fp8_auto` |
+| `audio8-tts` | `plugin` | `sandboxed_subprocess` | **沙箱合成就绪**（`025`，真机权重按需装配） | Audio8 显式语音合成（`speech.synthesize`），仅挂 `writable_staging_dir`，默认 `fp8_auto` |
 | `uharness-decision-guide` | `skill` | `none_data_only` | 可安装校验入库；外部纯数据 Skill 生效门由 **`027`** 放开 | 纯数据决策与插件排障指南 Skill，验证 `skills/` 目录清单、摘要与市场安装闭环 |
 | `tools/*`（模板见 `templates/tool-example`） | `tool` | `sandboxed_subprocess` | 可安装入库；运行期 `ToolExecutionPipeline` 由 **`027`** 打通 | Tool-Calling 工具扩展（须声明根 `type: "object"` 的 `capabilitySchemas`） |
 | `mcps/*`（模板见 `templates/mcp-*-example`） | `mcp` | `sandboxed_subprocess`（`stdio`）/ `remote_mcp`（HTTPS） | 可安装入库；运行期 MCP 执行由 **`027`** 打通 | 能力名强制 `mcp.<serverId>.<toolName>`，远端 URL 禁 `userinfo` |
@@ -55,7 +59,7 @@ uharness-plugins/
 
 ```bash
 # 1. 扫描 plugins/tools/mcps/skills 四类目录 + 校验 templates/ 清单 + 更新 dist/*.zip 与 index.json
-python3 scripts/build_index.py --index-version 2 --valid-days 365 --validate-templates
+python3 scripts/build_index.py --index-version 3 --valid-days 365 --validate-templates
 
 # 2. 流式打包含本地模型权重的自包含 Release zip（上传至 GitHub Release / HTTPS 对象存储，勿提交 git）
 python3 scripts/build_release_bundle.py \

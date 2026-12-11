@@ -1,0 +1,27 @@
+{
+  "extensionId": "audio8-tts",
+  "extensionKind": "plugin",
+  "displayName": "Audio8 语音合成插件",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "speech.synthesize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "b04782069d37860eb8e87c7cad4823791d397783f3d6cafd97626c48af92cf6f"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "b04782069d37860eb8e87c7cad4823791d397783f3d6cafd97626c48af92cf6f"
+  }
+}

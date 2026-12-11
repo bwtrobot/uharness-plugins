@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "adapter": "audio8_local_sandbox",
+  "role": "asr",
+  "modelSlug": "audio8-asr",
+  "modelRepo": "bwtrobot/audio8-asr",
+  "displayModelName": "Audio8 ASR",
+  "requestTimeoutMs": 15000,
+  "maxLineBytes": 65536,
+  "supportedDevices": [
+    "auto",
+    "cuda",
+    "rocm",
+    "mps",
+    "tpu",
+    "cpu"
+  ],
+  "defaultDeviceMode": "auto",
+  "supportedPrecisionModes": [
+    "fp8_auto",
+    "fp8",
+    "int8",
+    "fp16",
+    "bf16",
+    "fp32"
+  ],
+  "defaultPrecisionMode": "fp8_auto",
+  "preferredDtypeByDevice": {
+    "cuda": "fp16",
+    "rocm": "fp16",
+    "mps": "fp16",
+    "tpu": "bf16",
+    "cpu": "int8"
+  },
+  "bundledWeightsSubdir": "weights",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "audio8",
+    "torch",
+    "torchaudio",
+    "soundfile",
+    "transformers",
+    "safetensors",
+    "accelerate"
+  ]
+}
