@@ -1,6 +1,6 @@
 {
-  "indexVersion": 1,
-  "expiresAt": "2027-12-12T10:04:47Z",
+  "indexVersion": 6,
+  "expiresAt": "2027-12-12T13:41:44Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "f18260ff74ca64366ed7a84c763f036552baf0afede54cffb98a4cbb68f86926"
+      "artifactSha256": "90d0247a9826bad55a654294848ecc650756101be58dad79288d895db1895659"
     },
     {
       "manifest": {
@@ -62,7 +62,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "0bb8ae96953bc05f5f9bfb69521bdc6fe95135f2e7cc52e855fef1b3681e355e"
+      "artifactSha256": "7a24ab113d669ad198cfec4db4bacb69f90a0ce49fb431d37bf2fcefd317e25a"
     },
     {
       "manifest": {
@@ -93,7 +93,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "646cc4ba489e9e9073fe91067bc8a7a983354649aa5510f6957d51e30cd9da5b"
+      "artifactSha256": "3b30c35575dd35155af3bf6977b5f39a0ddc6701406f4ea72bc30a5433189d2c"
     },
     {
       "manifest": {
@@ -124,7 +124,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "43fbbef9dd4bd7086b407c89c593e7a5f9a2fb97e181090c00a01f8b496ccc91"
+      "artifactSha256": "f3010733e33822569af5e63cf79eaf8c3f6efa0752472097767cc2e1535c2f07"
     },
     {
       "manifest": {
@@ -169,7 +169,98 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "628204481d6cae7550197894ea30aa041609397f15d26d8e86b71ab555f8c2b3"
+      "artifactSha256": "d1b9d5ad61f70e75c367cca12e83e81efd9c12154c174d056cedef7d31d54fe0"
+    },
+    {
+      "manifest": {
+        "extensionId": "container-host-monitor",
+        "extensionKind": "tool",
+        "displayName": "容器与宿主机资源监控工具",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "host.resources.read"
+        ],
+        "capabilitySchemas": {
+          "host.resources.read": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
+      "artifactSha256": "f75342d9a376146c68175b3e4f9fa682d947be9aa29ce4d21eab3397ff35c8d9"
+    },
+    {
+      "manifest": {
+        "extensionId": "sag2-knowledge-base",
+        "extensionKind": "tool",
+        "displayName": "SAG2 本地知识库检索工具",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "kb.search"
+        ],
+        "capabilitySchemas": {
+          "kb.search": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "subdir": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "topK": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "512c4701ea97d841c4265059f3e289e01c53c16c3dfa7cc9c57521e00e6e6444"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "512c4701ea97d841c4265059f3e289e01c53c16c3dfa7cc9c57521e00e6e6444"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.1.0.zip",
+      "artifactSha256": "4b235ce8a3a7f554671e79c90ce720185ae94ab4967c0e1e7f30324177d528d0"
     },
     {
       "manifest": {
@@ -244,7 +335,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "b0044082b7d4ceb05e3bb1abac69eaec800f4b4b66a80b8556dadf10c7db6310"
+      "artifactSha256": "8946b7ece4e38f7356de83f2ee424ebcf800f5abef8bfc4e490c431080df148b"
     },
     {
       "manifest": {
@@ -272,7 +363,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "ebecefd65335b6e91034e705c35254f529d1c3662aae3b5fdc9adca69d4c1191"
+      "artifactSha256": "bf90f314bb1267938611f017363960747a685a0dfe8b83d8b17393610eb5e202"
     },
     {
       "manifest": {
@@ -309,7 +400,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "38abae7861d7e9c0e45dfcbdd1dbe2e0ad6ae5af8456d7709838128f9c9ecbbc"
+      "artifactSha256": "1bd7ae6f6e193bcc0b90090fb975e9a2cd5f70b19d48aa5b9ed7414b15a7bf5a"
     }
   ]
 }

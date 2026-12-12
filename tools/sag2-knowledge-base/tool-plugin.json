@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "adapter": "tool_local_sandbox",
+  "entrypoint": "uharness_sag2_kb.server",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "uharness-sag2-kb==0.1.0"
+  ],
+  "allowedCallbacks": [
+    "decision.evaluate"
+  ],
+  "corpusAccess": "knowledge_only",
+  "requestTimeoutMs": 8000,
+  "maxOutputBytes": 32768
+}

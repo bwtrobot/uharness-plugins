@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "adapter": "tool_local_sandbox",
+  "entrypoint": "uharness_host_monitor_tool.server",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "uharness-host-monitor-tool==0.1.0"
+  ],
+  "allowedCallbacks": [
+    "host.resources.read"
+  ],
+  "corpusAccess": "none",
+  "requestTimeoutMs": 5000,
+  "maxOutputBytes": 32768
+}

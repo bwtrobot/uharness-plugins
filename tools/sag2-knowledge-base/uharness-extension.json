@@ -1,0 +1,51 @@
+{
+  "extensionId": "sag2-knowledge-base",
+  "extensionKind": "tool",
+  "displayName": "SAG2 本地知识库检索工具",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "kb.search"
+  ],
+  "capabilitySchemas": {
+    "kb.search": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "subdir": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "topK": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "512c4701ea97d841c4265059f3e289e01c53c16c3dfa7cc9c57521e00e6e6444"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "512c4701ea97d841c4265059f3e289e01c53c16c3dfa7cc9c57521e00e6e6444"
+  }
+}

@@ -293,6 +293,13 @@ def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, ob
         ep = str(raw.get("entrypoint") or "")
         if not _SAFE_ENTRYPOINT_RE.fullmatch(ep) or ep.split(".")[0].lower() in _FORBIDDEN_STDLIB:
             raise ValueError(f"{ext_id}: tool-plugin.json entrypoint 非法: {ep!r}")
+        raw_cbs = raw.get("allowedCallbacks")
+        if raw_cbs is not None:
+            if not isinstance(raw_cbs, list) or any(m not in {"decision.evaluate", "host.resources.read"} for m in raw_cbs):
+                raise ValueError(f"{ext_id}: tool-plugin.json allowedCallbacks 包含未授权方法: {raw_cbs!r}")
+        raw_corpus = raw.get("corpusAccess")
+        if raw_corpus is not None and raw_corpus not in {"none", "knowledge_only"}:
+            raise ValueError(f"{ext_id}: tool-plugin.json corpusAccess 非法: {raw_corpus!r}")
         _validate_runtime_deps(ext_id, raw.get("runtimeDeps") or [], extension_kind="tool", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
     elif kind == "mcp" and (mcp_cfg.exists() or mcp_cfg.is_symlink()):
         if not mcp_cfg.is_file() or mcp_cfg.is_symlink():
@@ -351,7 +358,23 @@ def validate_templates(repo_root: Path) -> int:
     return count
 
 
-def build_repository(repo_root: Path, *, index_version: int, valid_days: int, base_url: str) -> Path:
+def build_repository(
+    repo_root: Path,
+    *,
+    index_version: int,
+    valid_days: int,
+    base_url: str,
+    allow_version_downgrade: bool = False,
+) -> Path:
+    index_path = repo_root / "index.json"
+    if index_path.is_file() and not allow_version_downgrade:
+        try:
+            existing_data = json.loads(index_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            existing_data = {}
+        existing_ver = existing_data.get("indexVersion") if isinstance(existing_data, dict) else None
+        if isinstance(existing_ver, int) and index_version < existing_ver:
+            raise ValueError(f"拒绝 indexVersion 单调回退: 请求 {index_version} < 现行 {existing_ver}（需显式 --allow-version-downgrade）")
     dist_dir = repo_root / "dist"
     entries: list[dict[str, object]] = []
     seen_ids: set[str] = set()
@@ -390,10 +413,17 @@ def main() -> int:
     parser.add_argument("--index-version", type=int, default=1)
     parser.add_argument("--valid-days", type=int, default=365)
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    parser.add_argument("--allow-version-downgrade", action="store_true", help="显式允许 indexVersion 低于现行 index.json")
     parser.add_argument("--validate-templates", action="store_true", help="同步校验 templates/ 下全部示例清单")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    index_path = build_repository(root, index_version=args.index_version, valid_days=args.valid_days, base_url=args.base_url)
+    index_path = build_repository(
+        root,
+        index_version=args.index_version,
+        valid_days=args.valid_days,
+        base_url=args.base_url,
+        allow_version_downgrade=args.allow_version_downgrade,
+    )
     print(f"已生成官方插件索引（覆盖 plugins/tools/mcps/skills）：{index_path}")
     if args.validate_templates:
         checked = validate_templates(root)

@@ -1,0 +1,32 @@
+{
+  "extensionId": "container-host-monitor",
+  "extensionKind": "tool",
+  "displayName": "容器与宿主机资源监控工具",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn"
+  ],
+  "capabilities": [
+    "host.resources.read"
+  ],
+  "capabilitySchemas": {
+    "host.resources.read": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+  }
+}
