@@ -1,6 +1,6 @@
 {
-  "indexVersion": 5,
-  "expiresAt": "2027-12-11T16:34:26Z",
+  "indexVersion": 1,
+  "expiresAt": "2027-12-12T10:04:47Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "7453a2fa268cee872ea0e6620bbf7e906e966f5b79be9edd7be85f1631a646fe"
+      "artifactSha256": "f18260ff74ca64366ed7a84c763f036552baf0afede54cffb98a4cbb68f86926"
     },
     {
       "manifest": {
@@ -62,7 +62,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "07a7a303b71f4fdc6b63602b6cabe8fe2fea403e99ae650a0f73f47edf0bc5c4"
+      "artifactSha256": "0bb8ae96953bc05f5f9bfb69521bdc6fe95135f2e7cc52e855fef1b3681e355e"
     },
     {
       "manifest": {
@@ -93,7 +93,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "35b61a89b99ee444d2c49baa6de4663ba4d5f31bec424baf2e03c16ddbbe5772"
+      "artifactSha256": "646cc4ba489e9e9073fe91067bc8a7a983354649aa5510f6957d51e30cd9da5b"
     },
     {
       "manifest": {
@@ -124,7 +124,127 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "610da3e18e0ca671309a0156c532232e2bb291c53ab5612c8e63dd579a25781f"
+      "artifactSha256": "43fbbef9dd4bd7086b407c89c593e7a5f9a2fb97e181090c00a01f8b496ccc91"
+    },
+    {
+      "manifest": {
+        "extensionId": "calculator-asteval",
+        "extensionKind": "tool",
+        "displayName": "算术求值沙箱工具",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "calc.evaluate"
+        ],
+        "capabilitySchemas": {
+          "calc.evaluate": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
+      "artifactSha256": "628204481d6cae7550197894ea30aa041609397f15d26d8e86b71ab555f8c2b3"
+    },
+    {
+      "manifest": {
+        "extensionId": "mcp-time-stdio",
+        "extensionKind": "mcp",
+        "displayName": "Time MCP（本地沙箱 stdio）",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "mcp.time-local.get_current_time",
+          "mcp.time-local.convert_time"
+        ],
+        "capabilitySchemas": {
+          "mcp.time-local.get_current_time": {
+            "type": "object",
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "timezone"
+            ],
+            "additionalProperties": false
+          },
+          "mcp.time-local.convert_time": {
+            "type": "object",
+            "properties": {
+              "source_timezone": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "target_timezone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_timezone",
+              "time",
+              "target_timezone"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [
+          {
+            "serverId": "time-local",
+            "transport": "stdio",
+            "command": "python3",
+            "args": [
+              "-m",
+              "uharness_mcp_time"
+            ]
+          }
+        ],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
+      "artifactSha256": "b0044082b7d4ceb05e3bb1abac69eaec800f4b4b66a80b8556dadf10c7db6310"
     },
     {
       "manifest": {
@@ -152,7 +272,44 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "2a79f293de7ba17d8e4cf5ee504f18589e27712744ec82710582dbc5f79b4359"
+      "artifactSha256": "ebecefd65335b6e91034e705c35254f529d1c3662aae3b5fdc9adca69d4c1191"
+    },
+    {
+      "manifest": {
+        "extensionId": "unitree-open-curtain",
+        "extensionKind": "skill",
+        "displayName": "宇树 R1D 拉窗帘技能包",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "none_data_only",
+        "permissions": [
+          "knowledge_read"
+        ],
+        "capabilities": [],
+        "skills": [
+          "unitree-open-curtain"
+        ],
+        "mcpServers": [],
+        "dependencies": [],
+        "commands": [
+          {
+            "name": "curtain-checklist",
+            "description": "输出宇树 R1D 拉窗帘前安全检查清单（零模型消耗）",
+            "inputHint": "<目标状态>",
+            "template": "R1D 安全核对（目标：{{input}}）：1. 确认双臂工作空间无障碍物；2. 启用末端力控限幅；3. 通过 @skill:unitree-open-curtain 获取标准姿态流程。"
+          }
+        ],
+        "integrity": {
+          "sha256": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
+      "artifactSha256": "38abae7861d7e9c0e45dfcbdd1dbe2e0ad6ae5af8456d7709838128f9c9ecbbc"
     }
   ]
 }

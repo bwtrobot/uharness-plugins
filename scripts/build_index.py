@@ -36,6 +36,8 @@ ALLOWED_MANIFEST_FIELDS = frozenset(
         "skills",
         "mcpServers",
         "dependencies",
+        "secretHeaders",
+        "commands",
         "integrity",
         "signature",
     }
@@ -45,12 +47,29 @@ ALLOWED_MCP_TRANSPORTS = frozenset({"stdio", "sse", "streamable_http"})
 FORBIDDEN_SUFFIXES = frozenset(
     {".py", ".pyc", ".pyo", ".sh", ".bash", ".zsh", ".so", ".dylib", ".dll", ".exe", ".bat", ".cmd", ".ps1"}
 )
-ALLOWED_RUNTIME_PACKAGES = frozenset(
+ALLOWED_ML_RUNTIME_PACKAGES = frozenset(
     {
         "laya", "torch", "transformers", "safetensors", "onnxruntime", "onnxruntime-silicon",
         "onnx", "onnx-ir", "tokenizers", "numpy", "mlx", "audio8", "torchaudio", "soundfile",
         "scipy", "librosa", "sentencepiece", "einops", "accelerate", "huggingface-hub",
         "modelscope", "vegaml", "cryptography", "protobuf",
+    }
+)
+ALLOWED_RUNTIME_PACKAGES = ALLOWED_ML_RUNTIME_PACKAGES
+ALLOWED_TOOL_MCP_RUNTIME_PACKAGES = frozenset(
+    {
+        "mcp", "anyio", "pydantic", "pydantic-core", "httpx", "httpx-sse", "sse-starlette",
+        "starlette", "uvicorn", "typing-extensions", "annotated-types", "sniffio", "idna",
+        "certifi", "h11", "httpcore",
+    }
+)
+_SAFE_ENTRYPOINT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$")
+_FORBIDDEN_STDLIB = frozenset(
+    {
+        "builtins", "code", "codeop", "ctypes", "ensurepip", "ftplib", "http", "imaplib",
+        "importlib", "multiprocessing", "os", "pdb", "pip", "poplib", "pty", "runpy",
+        "shutil", "site", "smtplib", "socket", "socketserver", "subprocess", "sys",
+        "telnetlib", "tempfile", "urllib", "venv", "webbrowser", "xmlrpc",
     }
 )
 _PEP508_WHITELIST_RE = re.compile(
@@ -66,6 +85,7 @@ def validate_manifest(manifest: dict[str, object], *, expected_kind: str | None 
     unknown = set(manifest) - ALLOWED_MANIFEST_FIELDS
     if unknown:
         raise ValueError(f"清单包含不支持字段: {sorted(unknown)}")
+    _validate_secret_headers_and_commands(manifest)
     ext_id = manifest.get("extensionId")
     ext_kind = manifest.get("extensionKind")
     version = manifest.get("version")
@@ -100,6 +120,23 @@ def validate_manifest(manifest: dict[str, object], *, expected_kind: str | None 
                 raise ValueError(f"{ext_id}: tool 能力 {cap!r} 必须提供根为 type='object' 的 capabilitySchemas")
     elif ext_kind == "mcp":
         _validate_mcp_manifest(ext_id, str(exec_mode), capabilities, schemas, mcp_servers)
+
+
+def _validate_secret_headers_and_commands(manifest: dict[str, object]) -> None:
+    ext_id = manifest.get("extensionId")
+    sec_headers = manifest.get("secretHeaders")
+    if sec_headers is not None:
+        if manifest.get("executionMode") != "remote_mcp":
+            raise ValueError(f"{ext_id}: secretHeaders 仅限 remote_mcp")
+        if not isinstance(sec_headers, list) or len(sec_headers) > 8:
+            raise ValueError(f"{ext_id}: secretHeaders 最多 8 项")
+    cmds = manifest.get("commands")
+    if cmds is not None:
+        if not isinstance(cmds, list) or len(cmds) > 8:
+            raise ValueError(f"{ext_id}: commands 最多 8 项")
+        for c in cmds:
+            if not isinstance(c, dict) or not isinstance(c.get("name"), str) or c["name"] in {"help", "doctor", "compact"}:
+                raise ValueError(f"{ext_id}: 非法或冲突 commands 条目: {c!r}")
 
 
 def _validate_mcp_manifest(
@@ -200,16 +237,70 @@ def _validate_plugin_descriptors(extension_dir: Path, manifest: dict[str, object
     elif "decision.route" not in caps or any(c.startswith("speech.") for c in caps):
         raise ValueError(f"{ext_id}: 决策插件必须声明 decision.route 且禁止混入 speech.*")
     deps = raw.get("runtimeDeps") or []
+    _validate_runtime_deps(ext_id, deps, extension_kind="plugin", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
+
+
+def _resolve_wheels_dir(extension_dir: Path, raw: dict[str, object]) -> Path | None:
+    subdir = str(raw.get("bundledWheelsSubdir") or "wheels").strip().strip("/")
+    if not subdir or ".." in subdir.split("/"):
+        return None
+    cand = extension_dir / subdir
+    if cand.is_dir() and not cand.is_symlink() and any(p.is_file() and p.suffix.lower() == ".whl" for p in cand.iterdir()):
+        return cand
+    return None
+
+
+def _extract_wheel_names(wheels_dir: Path) -> frozenset[str]:
+    names: set[str] = set()
+    for p in sorted(wheels_dir.iterdir()):
+        if p.is_file() and p.suffix.lower() == ".whl":
+            names.add(re.sub(r"[-_.]+", "-", p.name.split("-")[0]).lower())
+    return frozenset(names)
+
+
+def _validate_runtime_deps(ext_id: str, deps: object, *, extension_kind: str, wheels_dir: Path | None) -> None:
     if not isinstance(deps, list):
         raise ValueError(f"{ext_id}: runtimeDeps 必须是数组")
+    wheel_names = _extract_wheel_names(wheels_dir) if wheels_dir is not None else None
+    if extension_kind in {"tool", "mcp"} and wheel_names is not None and not deps:
+        raise ValueError(f"{ext_id}: 携带 wheels/ 的 tool/mcp 必须声明非空 runtimeDeps")
+    allowed = (
+        ALLOWED_ML_RUNTIME_PACKAGES
+        if extension_kind == "plugin"
+        else (wheel_names if wheel_names is not None else ALLOWED_TOOL_MCP_RUNTIME_PACKAGES)
+    )
     for dep in deps:
         spec = str(dep).strip()
-        match = _PEP508_WHITELIST_RE.fullmatch(spec) if spec and not spec.startswith("-") and "://" not in spec else None
+        match = _PEP508_WHITELIST_RE.fullmatch(spec) if spec and not spec.startswith("-") and "://" not in spec and "[" not in spec else None
         if match is None:
             raise ValueError(f"{ext_id}: runtimeDeps 包含非法依赖: {dep!r}")
         pkg = re.sub(r"[-_.]+", "-", match.group("name")).lower()
-        if pkg not in ALLOWED_RUNTIME_PACKAGES:
+        if pkg not in allowed:
             raise ValueError(f"{ext_id}: runtimeDeps 包含未授权包名: {pkg}")
+
+
+def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, object]) -> None:
+    ext_id = str(manifest.get("extensionId") or "")
+    kind = str(manifest.get("extensionKind") or "")
+    tool_cfg = extension_dir / "tool-plugin.json"
+    mcp_cfg = extension_dir / "mcp-plugin.json"
+    if kind == "tool":
+        if not tool_cfg.is_file() or tool_cfg.is_symlink():
+            raise ValueError(f"{ext_id}: tool 扩展必须包含合法 tool-plugin.json")
+        raw = json.loads(tool_cfg.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict) or raw.get("adapter") != "tool_local_sandbox":
+            raise ValueError(f"{ext_id}: tool-plugin.json adapter 必须为 tool_local_sandbox")
+        ep = str(raw.get("entrypoint") or "")
+        if not _SAFE_ENTRYPOINT_RE.fullmatch(ep) or ep.split(".")[0].lower() in _FORBIDDEN_STDLIB:
+            raise ValueError(f"{ext_id}: tool-plugin.json entrypoint 非法: {ep!r}")
+        _validate_runtime_deps(ext_id, raw.get("runtimeDeps") or [], extension_kind="tool", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
+    elif kind == "mcp" and (mcp_cfg.exists() or mcp_cfg.is_symlink()):
+        if not mcp_cfg.is_file() or mcp_cfg.is_symlink():
+            raise ValueError(f"{ext_id}: mcp-plugin.json 不得为软链")
+        raw = json.loads(mcp_cfg.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise ValueError(f"{ext_id}: mcp-plugin.json 必须是 JSON 对象")
+        _validate_runtime_deps(ext_id, raw.get("runtimeDeps") or [], extension_kind="mcp", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
 
 
 def pack_extension(extension_dir: Path, dist_dir: Path, *, expected_kind: str) -> tuple[dict[str, object], Path, str]:
@@ -218,6 +309,8 @@ def pack_extension(extension_dir: Path, dist_dir: Path, *, expected_kind: str) -
     validate_manifest(manifest, expected_kind=expected_kind)
     if expected_kind == "plugin":
         _validate_plugin_descriptors(extension_dir, manifest)
+    elif expected_kind in {"tool", "mcp"}:
+        _validate_tool_or_mcp_descriptor(extension_dir, manifest)
     payload_sha256 = compute_payload_sha256(extension_dir)
     manifest["integrity"] = {"sha256": payload_sha256}
     manifest["signature"] = {"algorithm": "sha256-digest", "value": payload_sha256}
@@ -249,6 +342,11 @@ def validate_templates(repo_root: Path) -> int:
             continue
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         validate_manifest(manifest, expected_kind=None)
+        kind = manifest.get("extensionKind")
+        if kind == "plugin":
+            _validate_plugin_descriptors(item, manifest)
+        elif kind in {"tool", "mcp"}:
+            _validate_tool_or_mcp_descriptor(item, manifest)
         count += 1
     return count
 

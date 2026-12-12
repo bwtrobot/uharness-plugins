@@ -1,0 +1,8 @@
+{
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "uharness-mcp-time==0.1.0"
+  ],
+  "requestTimeoutMs": 5000,
+  "maxOutputBytes": 32768
+}

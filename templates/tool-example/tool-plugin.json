@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1",
+  "adapter": "tool_local_sandbox",
+  "entrypoint": "example_tool.worker",
+  "requestTimeoutMs": 15000,
+  "maxOutputBytes": 65536,
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": []
+}

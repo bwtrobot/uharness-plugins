@@ -1,0 +1,41 @@
+{
+  "extensionId": "calculator-asteval",
+  "extensionKind": "tool",
+  "displayName": "算术求值沙箱工具",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn"
+  ],
+  "capabilities": [
+    "calc.evaluate"
+  ],
+  "capabilitySchemas": {
+    "calc.evaluate": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1",
+  "requestTimeoutMs": 15000,
+  "maxOutputBytes": 65536,
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": []
+}

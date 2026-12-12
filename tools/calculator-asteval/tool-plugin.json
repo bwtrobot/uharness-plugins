@@ -1,0 +1,10 @@
+{
+  "adapter": "tool_local_sandbox",
+  "entrypoint": "uharness_calc_tool.server",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "uharness-calc-tool==0.1.0"
+  ],
+  "requestTimeoutMs": 5000,
+  "maxOutputBytes": 16384
+}

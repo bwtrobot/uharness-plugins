@@ -1,0 +1,71 @@
+{
+  "extensionId": "mcp-time-stdio",
+  "extensionKind": "mcp",
+  "displayName": "Time MCP（本地沙箱 stdio）",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn"
+  ],
+  "capabilities": [
+    "mcp.time-local.get_current_time",
+    "mcp.time-local.convert_time"
+  ],
+  "capabilitySchemas": {
+    "mcp.time-local.get_current_time": {
+      "type": "object",
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "timezone"
+      ],
+      "additionalProperties": false
+    },
+    "mcp.time-local.convert_time": {
+      "type": "object",
+      "properties": {
+        "source_timezone": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "target_timezone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_timezone",
+        "time",
+        "target_timezone"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [
+    {
+      "serverId": "time-local",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "-m",
+        "uharness_mcp_time"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+  }
+}

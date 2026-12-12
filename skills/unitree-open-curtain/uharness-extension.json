@@ -1,0 +1,33 @@
+{
+  "extensionId": "unitree-open-curtain",
+  "extensionKind": "skill",
+  "displayName": "宇树 R1D 拉窗帘技能包",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "none_data_only",
+  "permissions": [
+    "knowledge_read"
+  ],
+  "capabilities": [],
+  "skills": [
+    "unitree-open-curtain"
+  ],
+  "mcpServers": [],
+  "dependencies": [],
+  "commands": [
+    {
+      "name": "curtain-checklist",
+      "description": "输出宇树 R1D 拉窗帘前安全检查清单（零模型消耗）",
+      "inputHint": "<目标状态>",
+      "template": "R1D 安全核对（目标：{{input}}）：1. 确认双臂工作空间无障碍物；2. 启用末端力控限幅；3. 通过 @skill:unitree-open-curtain 获取标准姿态流程。"
+    }
+  ],
+  "integrity": {
+    "sha256": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+  }
+}
