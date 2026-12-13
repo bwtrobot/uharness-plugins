@@ -279,6 +279,17 @@ def _validate_runtime_deps(ext_id: str, deps: object, *, extension_kind: str, wh
             raise ValueError(f"{ext_id}: runtimeDeps 包含未授权包名: {pkg}")
 
 
+_ALLOWED_TOOL_CALLBACKS = frozenset(
+    {
+        "decision.evaluate",
+        "host.resources.read",
+        "foxglove.image.subscribe",
+        "foxglove.cmd_vel.publish",
+        "foxglove.estop",
+    }
+)
+
+
 def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, object]) -> None:
     ext_id = str(manifest.get("extensionId") or "")
     kind = str(manifest.get("extensionKind") or "")
@@ -295,7 +306,7 @@ def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, ob
             raise ValueError(f"{ext_id}: tool-plugin.json entrypoint 非法: {ep!r}")
         raw_cbs = raw.get("allowedCallbacks")
         if raw_cbs is not None:
-            if not isinstance(raw_cbs, list) or any(m not in {"decision.evaluate", "host.resources.read"} for m in raw_cbs):
+            if not isinstance(raw_cbs, list) or any(m not in _ALLOWED_TOOL_CALLBACKS for m in raw_cbs):
                 raise ValueError(f"{ext_id}: tool-plugin.json allowedCallbacks 包含未授权方法: {raw_cbs!r}")
         raw_corpus = raw.get("corpusAccess")
         if raw_corpus is not None and raw_corpus not in {"none", "knowledge_only"}:

@@ -1,6 +1,6 @@
 {
-  "indexVersion": 6,
-  "expiresAt": "2027-12-12T13:41:44Z",
+  "indexVersion": 7,
+  "expiresAt": "2027-12-12T17:42:02Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "90d0247a9826bad55a654294848ecc650756101be58dad79288d895db1895659"
+      "artifactSha256": "3065e8641a50928cd024d347d43045d641999429e3e5930dcc56279cb0d431fb"
     },
     {
       "manifest": {
@@ -62,7 +62,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "7a24ab113d669ad198cfec4db4bacb69f90a0ce49fb431d37bf2fcefd317e25a"
+      "artifactSha256": "b901fd87f204cebe274d43d56fe252e2e62ca123623377fa5fe5cdc7cc7895d3"
     },
     {
       "manifest": {
@@ -93,7 +93,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "3b30c35575dd35155af3bf6977b5f39a0ddc6701406f4ea72bc30a5433189d2c"
+      "artifactSha256": "9b3add315479d75d6c9d6fe3efbb4d287f2da5d70015c26d6fb2105f81c87f1f"
     },
     {
       "manifest": {
@@ -124,7 +124,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "f3010733e33822569af5e63cf79eaf8c3f6efa0752472097767cc2e1535c2f07"
+      "artifactSha256": "04287e3a3058c90810ed67f739eba6beeaabec7308f06c23463a41f553ca23a0"
     },
     {
       "manifest": {
@@ -169,7 +169,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "d1b9d5ad61f70e75c367cca12e83e81efd9c12154c174d056cedef7d31d54fe0"
+      "artifactSha256": "2ba439ea9136e0af4a47f422957219b212d05fde83816e1108134461009d0921"
     },
     {
       "manifest": {
@@ -205,7 +205,102 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
-      "artifactSha256": "f75342d9a376146c68175b3e4f9fa682d947be9aa29ce4d21eab3397ff35c8d9"
+      "artifactSha256": "454d07c04aaabef14511c90b0128d2dca3a9b322037f7313fef71d3a6587b9cf"
+    },
+    {
+      "manifest": {
+        "extensionId": "foxglove-robot-bridge",
+        "extensionKind": "tool",
+        "displayName": "Foxglove 机器人观测与安全控制桥",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "foxglove.image.read",
+          "foxglove.cmd_vel.publish",
+          "foxglove.estop"
+        ],
+        "capabilitySchemas": {
+          "foxglove.image.read": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "topic": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.cmd_vel.publish": {
+            "type": "object",
+            "properties": {
+              "linearX": {
+                "type": "number"
+              },
+              "linearY": {
+                "type": "number"
+              },
+              "angularZ": {
+                "type": "number"
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 5000
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "topic": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.estop": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.1.0.zip",
+      "artifactSha256": "9082cd913c1dfe020406d1f152661f9237aa8ee1af57425d1fa5ed0cda15d296"
     },
     {
       "manifest": {
@@ -260,7 +355,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.1.0.zip",
-      "artifactSha256": "4b235ce8a3a7f554671e79c90ce720185ae94ab4967c0e1e7f30324177d528d0"
+      "artifactSha256": "e273aac3710a2601672f722ea25a47f55d2063617e2d342efbbc0ad7533f1652"
     },
     {
       "manifest": {
@@ -335,7 +430,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "8946b7ece4e38f7356de83f2ee424ebcf800f5abef8bfc4e490c431080df148b"
+      "artifactSha256": "4b2c23a44bddab3816ee110dbe5cc27ca2567f2f50c9c1e7458936305df0efed"
     },
     {
       "manifest": {
@@ -363,7 +458,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "bf90f314bb1267938611f017363960747a685a0dfe8b83d8b17393610eb5e202"
+      "artifactSha256": "224369df0bec4104e93f64be0c10db60450eba0e7c521536cd507d123a03185e"
     },
     {
       "manifest": {
@@ -400,7 +495,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "1bd7ae6f6e193bcc0b90090fb975e9a2cd5f70b19d48aa5b9ed7414b15a7bf5a"
+      "artifactSha256": "74724ace73fccf45bae17799d07374651f6e348e2864d8401cfa3ad482f76afe"
     }
   ]
 }

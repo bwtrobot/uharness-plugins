@@ -1,0 +1,91 @@
+{
+  "extensionId": "foxglove-robot-bridge",
+  "extensionKind": "tool",
+  "displayName": "Foxglove 机器人观测与安全控制桥",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn"
+  ],
+  "capabilities": [
+    "foxglove.image.read",
+    "foxglove.cmd_vel.publish",
+    "foxglove.estop"
+  ],
+  "capabilitySchemas": {
+    "foxglove.image.read": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "foxglove.cmd_vel.publish": {
+      "type": "object",
+      "properties": {
+        "linearX": {
+          "type": "number"
+        },
+        "linearY": {
+          "type": "number"
+        },
+        "angularZ": {
+          "type": "number"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 5000
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "foxglove.estop": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+  }
+}

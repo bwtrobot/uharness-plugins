@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1",
+  "adapter": "tool_local_sandbox",
+  "entrypoint": "uharness_foxglove_tool.server",
+  "bundledWheelsSubdir": "wheels",
+  "runtimeDeps": [
+    "uharness-foxglove-tool==0.1.0"
+  ],
+  "allowedCallbacks": [
+    "foxglove.image.subscribe",
+    "foxglove.cmd_vel.publish",
+    "foxglove.estop"
+  ],
+  "corpusAccess": "none",
+  "requestTimeoutMs": 15000,
+  "maxOutputBytes": 32768
+}
