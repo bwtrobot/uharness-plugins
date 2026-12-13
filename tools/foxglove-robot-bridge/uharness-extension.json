@@ -2,7 +2,7 @@
   "extensionId": "foxglove-robot-bridge",
   "extensionKind": "tool",
   "displayName": "Foxglove 机器人观测与安全控制桥",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "hostApiVersion": "1",
   "trustTier": "verified_market",
   "executionMode": "sandboxed_subprocess",
@@ -11,68 +11,100 @@
   ],
   "capabilities": [
     "foxglove.image.read",
+    "foxglove.odom.read",
     "foxglove.cmd_vel.publish",
     "foxglove.estop"
   ],
   "capabilitySchemas": {
     "foxglove.image.read": {
       "type": "object",
+      "description": "从工作区已配置的 Foxglove 机器人相机读取最新图像帧，用于多模态视觉分析。target 与 topic 均为可选字段；直接传空对象 {} 即使用工作区默认允许的机器人地址与相机话题。",
       "properties": {
         "target": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 256
+          "maxLength": 256,
+          "description": "可选覆盖：必须是白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略，切勿填写设备别名。"
         },
         "topic": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 128
+          "maxLength": 128,
+          "description": "可选覆盖：ROS 图像话题名；未知时请省略以使用工作区默认话题。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "foxglove.odom.read": {
+      "type": "object",
+      "description": "读取机器人当前里程计位置与速度状态。target 与 topic 均为可选字段，通常传空对象 {} 即可。",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "可选覆盖：ROS 里程计话题名；未知时请省略以使用默认话题。"
         }
       },
       "additionalProperties": false
     },
     "foxglove.cmd_vel.publish": {
       "type": "object",
+      "description": "向允许的机器人发布受安全限幅保护的 Twist 速度指令（/cmd_vel）。target 与 topic 为可选字段，未知时请省略。",
       "properties": {
         "linearX": {
-          "type": "number"
+          "type": "number",
+          "description": "前进/后退线速度 (m/s)，受工作区安全阈值限制。"
         },
         "linearY": {
-          "type": "number"
+          "type": "number",
+          "description": "横向线速度 (m/s)，全向底盘使用。"
         },
         "angularZ": {
-          "type": "number"
+          "type": "number",
+          "description": "绕 Z 轴角速度 (rad/s)。"
         },
         "durationMs": {
           "type": "integer",
           "minimum": 100,
-          "maximum": 5000
+          "maximum": 5000,
+          "description": "单次脉冲持续时间 (ms)，范围 100-5000。"
+        },
+        "targetDistanceMeters": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.5,
+          "description": "可选安全位移预算 (m)，范围 0.05-2.5。"
         },
         "target": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 256
+          "maxLength": 256,
+          "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
         },
         "topic": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 128
+          "maxLength": 128,
+          "description": "可选覆盖：速度控制话题名；未知时请省略。"
         }
       },
       "additionalProperties": false
     },
     "foxglove.estop": {
       "type": "object",
+      "description": "立即向机器人发送零速度急停（E-STOP）指令。target 为可选字段，未知时请省略。",
       "properties": {
         "reason": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 160
+          "maxLength": 160,
+          "description": "可选急停原因说明。"
         },
         "target": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 256
+          "maxLength": 256,
+          "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
         }
       },
       "additionalProperties": false
@@ -82,10 +114,10 @@
   "mcpServers": [],
   "dependencies": [],
   "integrity": {
-    "sha256": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+    "sha256": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
   },
   "signature": {
     "algorithm": "sha256-digest",
-    "value": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+    "value": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
   }
 }

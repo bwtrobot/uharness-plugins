@@ -1,6 +1,6 @@
 {
-  "indexVersion": 7,
-  "expiresAt": "2027-12-12T17:42:02Z",
+  "indexVersion": 8,
+  "expiresAt": "2027-12-13T06:40:40Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "3065e8641a50928cd024d347d43045d641999429e3e5930dcc56279cb0d431fb"
+      "artifactSha256": "bd98e16cc76e0137bc773414ac3576ed30d4ee78d860a763744eba7a3b04afa9"
     },
     {
       "manifest": {
@@ -62,7 +62,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "b901fd87f204cebe274d43d56fe252e2e62ca123623377fa5fe5cdc7cc7895d3"
+      "artifactSha256": "115356c8438f5a71dd3d11c9feb52635418e2c363d71e82a89b28aae2eea628c"
     },
     {
       "manifest": {
@@ -93,7 +93,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "9b3add315479d75d6c9d6fe3efbb4d287f2da5d70015c26d6fb2105f81c87f1f"
+      "artifactSha256": "d93f6b26877d39f58a7f844e6b180a6707328fa56ec69e51393a800f27ea6b33"
     },
     {
       "manifest": {
@@ -124,7 +124,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "04287e3a3058c90810ed67f739eba6beeaabec7308f06c23463a41f553ca23a0"
+      "artifactSha256": "58796ae8bb3016988c3dffb2ea27587efb7e9fa34f65d9e8ba271bdc54f07d96"
     },
     {
       "manifest": {
@@ -169,7 +169,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "2ba439ea9136e0af4a47f422957219b212d05fde83816e1108134461009d0921"
+      "artifactSha256": "d78a73689a8ef248cb9153c83f30d10a76faf4a61fc0ae3dc9c78be1b8732f93"
     },
     {
       "manifest": {
@@ -205,14 +205,14 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
-      "artifactSha256": "454d07c04aaabef14511c90b0128d2dca3a9b322037f7313fef71d3a6587b9cf"
+      "artifactSha256": "44e99ddb33a5d16f244be5634ed880976a6694fe63f7aa8ce687c341f7c09a74"
     },
     {
       "manifest": {
         "extensionId": "foxglove-robot-bridge",
         "extensionKind": "tool",
         "displayName": "Foxglove 机器人观测与安全控制桥",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "hostApiVersion": "1",
         "trustTier": "verified_market",
         "executionMode": "sandboxed_subprocess",
@@ -221,68 +221,100 @@
         ],
         "capabilities": [
           "foxglove.image.read",
+          "foxglove.odom.read",
           "foxglove.cmd_vel.publish",
           "foxglove.estop"
         ],
         "capabilitySchemas": {
           "foxglove.image.read": {
             "type": "object",
+            "description": "从工作区已配置的 Foxglove 机器人相机读取最新图像帧，用于多模态视觉分析。target 与 topic 均为可选字段；直接传空对象 {} 即使用工作区默认允许的机器人地址与相机话题。",
             "properties": {
               "target": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 256
+                "maxLength": 256,
+                "description": "可选覆盖：必须是白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略，切勿填写设备别名。"
               },
               "topic": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 128
+                "maxLength": 128,
+                "description": "可选覆盖：ROS 图像话题名；未知时请省略以使用工作区默认话题。"
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.odom.read": {
+            "type": "object",
+            "description": "读取机器人当前里程计位置与速度状态。target 与 topic 均为可选字段，通常传空对象 {} 即可。",
+            "properties": {
+              "target": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
+              },
+              "topic": {
+                "type": "string",
+                "maxLength": 128,
+                "description": "可选覆盖：ROS 里程计话题名；未知时请省略以使用默认话题。"
               }
             },
             "additionalProperties": false
           },
           "foxglove.cmd_vel.publish": {
             "type": "object",
+            "description": "向允许的机器人发布受安全限幅保护的 Twist 速度指令（/cmd_vel）。target 与 topic 为可选字段，未知时请省略。",
             "properties": {
               "linearX": {
-                "type": "number"
+                "type": "number",
+                "description": "前进/后退线速度 (m/s)，受工作区安全阈值限制。"
               },
               "linearY": {
-                "type": "number"
+                "type": "number",
+                "description": "横向线速度 (m/s)，全向底盘使用。"
               },
               "angularZ": {
-                "type": "number"
+                "type": "number",
+                "description": "绕 Z 轴角速度 (rad/s)。"
               },
               "durationMs": {
                 "type": "integer",
                 "minimum": 100,
-                "maximum": 5000
+                "maximum": 5000,
+                "description": "单次脉冲持续时间 (ms)，范围 100-5000。"
+              },
+              "targetDistanceMeters": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 2.5,
+                "description": "可选安全位移预算 (m)，范围 0.05-2.5。"
               },
               "target": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 256
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
               },
               "topic": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 128
+                "maxLength": 128,
+                "description": "可选覆盖：速度控制话题名；未知时请省略。"
               }
             },
             "additionalProperties": false
           },
           "foxglove.estop": {
             "type": "object",
+            "description": "立即向机器人发送零速度急停（E-STOP）指令。target 为可选字段，未知时请省略。",
             "properties": {
               "reason": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 160
+                "maxLength": 160,
+                "description": "可选急停原因说明。"
               },
               "target": {
                 "type": "string",
-                "minLength": 1,
-                "maxLength": 256
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
               }
             },
             "additionalProperties": false
@@ -292,15 +324,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+          "sha256": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "c3e3cc1280d4c7b12f9e4366edd505f8354d69daff66c7751cb4e63f635512da"
+          "value": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
         }
       },
-      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.1.0.zip",
-      "artifactSha256": "9082cd913c1dfe020406d1f152661f9237aa8ee1af57425d1fa5ed0cda15d296"
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.2.0.zip",
+      "artifactSha256": "e72139477e93cc079b103fd3b1b3cbbb292ce0b39c9bf61fdaf83fcf9c64ae6c"
     },
     {
       "manifest": {
@@ -355,7 +387,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.1.0.zip",
-      "artifactSha256": "e273aac3710a2601672f722ea25a47f55d2063617e2d342efbbc0ad7533f1652"
+      "artifactSha256": "e7e63835efcaa951e07c25691104ea8237cc6fa6669e27636d4fba417d62db12"
     },
     {
       "manifest": {
@@ -430,7 +462,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "4b2c23a44bddab3816ee110dbe5cc27ca2567f2f50c9c1e7458936305df0efed"
+      "artifactSha256": "27f8b087f4e61c1927e96df3f9d76c190e1629a9ef45682b6497ae533584b70b"
     },
     {
       "manifest": {
@@ -458,7 +490,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "224369df0bec4104e93f64be0c10db60450eba0e7c521536cd507d123a03185e"
+      "artifactSha256": "5dc8095976b374bc3439d694047c8aff2f4ccde0ee6730365e3f8ab32551b067"
     },
     {
       "manifest": {
@@ -495,7 +527,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "74724ace73fccf45bae17799d07374651f6e348e2864d8401cfa3ad482f76afe"
+      "artifactSha256": "681cdef0a21b5379e6e13158f72d1a6476a72cebd12ff7b30ed7731d79ad73f4"
     }
   ]
 }

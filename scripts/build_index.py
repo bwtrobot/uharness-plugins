@@ -284,6 +284,7 @@ _ALLOWED_TOOL_CALLBACKS = frozenset(
         "decision.evaluate",
         "host.resources.read",
         "foxglove.image.subscribe",
+        "foxglove.odom.subscribe",
         "foxglove.cmd_vel.publish",
         "foxglove.estop",
     }

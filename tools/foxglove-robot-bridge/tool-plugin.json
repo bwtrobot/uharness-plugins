@@ -4,10 +4,11 @@
   "entrypoint": "uharness_foxglove_tool.server",
   "bundledWheelsSubdir": "wheels",
   "runtimeDeps": [
-    "uharness-foxglove-tool==0.1.0"
+    "uharness-foxglove-tool==0.2.0"
   ],
   "allowedCallbacks": [
     "foxglove.image.subscribe",
+    "foxglove.odom.subscribe",
     "foxglove.cmd_vel.publish",
     "foxglove.estop"
   ],
