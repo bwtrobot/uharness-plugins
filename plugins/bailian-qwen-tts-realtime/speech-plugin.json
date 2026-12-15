@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "adapter": "speech_remote_ws",
+  "role": "tts",
+  "protocol": "bailian_qwen_tts_realtime_v1",
+  "modelSlug": "qwen3-tts-flash-realtime",
+  "displayModelName": "百炼 Qwen3 TTS Flash Realtime",
+  "defaultEndpoint": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+  "region": "cn-beijing",
+  "voice": "Cherry",
+  "commitMode": "server_commit",
+  "requestTimeoutMs": 20000,
+  "supportsRealtime": true
+}

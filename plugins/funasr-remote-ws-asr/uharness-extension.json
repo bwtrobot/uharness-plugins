@@ -1,0 +1,24 @@
+{
+  "extensionId": "funasr-remote-ws-asr",
+  "extensionKind": "plugin",
+  "displayName": "FunASR 远端实时语音识别插件",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "remote_speech",
+  "permissions": [],
+  "capabilities": [
+    "speech.recognize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+  }
+}

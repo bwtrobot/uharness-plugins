@@ -1,0 +1,31 @@
+{
+  "extensionId": "bailian-qwen-tts-realtime",
+  "extensionKind": "plugin",
+  "displayName": "百炼 Qwen3 实时语音合成插件",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "remote_speech",
+  "permissions": [],
+  "capabilities": [
+    "speech.synthesize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "secretHeaders": [
+    {
+      "name": "Authorization",
+      "description": "百炼 API Key（格式：Bearer sk-xxx），仅由宿主机安全注入加密 WSS 握手",
+      "required": true
+    }
+  ],
+  "integrity": {
+    "sha256": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "indexVersion": 8,
-  "expiresAt": "2027-12-13T06:40:40Z",
+  "indexVersion": 9,
+  "expiresAt": "2027-12-15T13:54:26Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "bd98e16cc76e0137bc773414ac3576ed30d4ee78d860a763744eba7a3b04afa9"
+      "artifactSha256": "85be0c892d3f82d110e8ea9008ba7d7521a727a35d5fccaefc2c48d89e988481"
     },
     {
       "manifest": {
@@ -62,7 +62,105 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "115356c8438f5a71dd3d11c9feb52635418e2c363d71e82a89b28aae2eea628c"
+      "artifactSha256": "3291fd27248402c153c5c1c416e0db08b741d9c78a093aca0bed892ce20030e0"
+    },
+    {
+      "manifest": {
+        "extensionId": "bailian-qwen-asr-realtime",
+        "extensionKind": "plugin",
+        "displayName": "百炼 Qwen3 实时语音识别插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "secretHeaders": [
+          {
+            "name": "Authorization",
+            "description": "百炼 API Key（格式：Bearer sk-xxx），仅由宿主机安全注入加密 WSS 握手",
+            "required": true
+          }
+        ],
+        "integrity": {
+          "sha256": "f1ffb96736628dc476ad1810d57cef7809bf2da4c369da48bd17c5a65f34ea47"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f1ffb96736628dc476ad1810d57cef7809bf2da4c369da48bd17c5a65f34ea47"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-asr-realtime-0.1.0.zip",
+      "artifactSha256": "0a0c87c7f71bb605c2731e16d1053fca4923261052d0a0f2c8e82e5c73b30f28"
+    },
+    {
+      "manifest": {
+        "extensionId": "bailian-qwen-tts-realtime",
+        "extensionKind": "plugin",
+        "displayName": "百炼 Qwen3 实时语音合成插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.synthesize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "secretHeaders": [
+          {
+            "name": "Authorization",
+            "description": "百炼 API Key（格式：Bearer sk-xxx），仅由宿主机安全注入加密 WSS 握手",
+            "required": true
+          }
+        ],
+        "integrity": {
+          "sha256": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-tts-realtime-0.1.0.zip",
+      "artifactSha256": "14dddc56c5f19590a21a8b1793ee4b6a36373ee25dc8db0a68de0ce5408da298"
+    },
+    {
+      "manifest": {
+        "extensionId": "funasr-remote-ws-asr",
+        "extensionKind": "plugin",
+        "displayName": "FunASR 远端实时语音识别插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/funasr-remote-ws-asr-0.1.0.zip",
+      "artifactSha256": "6a36bc25642df89922ae9d0b3f49043b3cc86624d46e0ea2dffb814a3391ae23"
     },
     {
       "manifest": {
@@ -93,7 +191,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "d93f6b26877d39f58a7f844e6b180a6707328fa56ec69e51393a800f27ea6b33"
+      "artifactSha256": "814bd00f22891487900afc21706003301b740c66499d56c49ed755e6a2d9cf2d"
     },
     {
       "manifest": {
@@ -124,7 +222,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "58796ae8bb3016988c3dffb2ea27587efb7e9fa34f65d9e8ba271bdc54f07d96"
+      "artifactSha256": "09869f4b97fb5fe6325bc707ec9d692657bcc8be291245c09be6775b30f0dd1f"
     },
     {
       "manifest": {
@@ -169,7 +267,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "d78a73689a8ef248cb9153c83f30d10a76faf4a61fc0ae3dc9c78be1b8732f93"
+      "artifactSha256": "b75a2206158fecd21d44476f75e997dca2cc419557740612ed5d673caf8af0d4"
     },
     {
       "manifest": {
@@ -205,7 +303,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
-      "artifactSha256": "44e99ddb33a5d16f244be5634ed880976a6694fe63f7aa8ce687c341f7c09a74"
+      "artifactSha256": "6d921413ed9a271eac533a5e33d6ee16dd6c2a2b52747779eb67cf52f2277070"
     },
     {
       "manifest": {
@@ -332,7 +430,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.2.0.zip",
-      "artifactSha256": "e72139477e93cc079b103fd3b1b3cbbb292ce0b39c9bf61fdaf83fcf9c64ae6c"
+      "artifactSha256": "50a580f15c030078cdf2e790597eb3112eccbabbbfb734d9b91b2bd3f80a69c9"
     },
     {
       "manifest": {
@@ -387,7 +485,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.1.0.zip",
-      "artifactSha256": "e7e63835efcaa951e07c25691104ea8237cc6fa6669e27636d4fba417d62db12"
+      "artifactSha256": "d3cdf1ee53843642a4d0f7941069342e6ad0ba1ec791516701ec8c5455048b3b"
     },
     {
       "manifest": {
@@ -462,7 +560,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "27f8b087f4e61c1927e96df3f9d76c190e1629a9ef45682b6497ae533584b70b"
+      "artifactSha256": "a0bd342d0314679823aa82dffb940fb9fd684c5890abacf6744d16b72501e16b"
     },
     {
       "manifest": {
@@ -490,7 +588,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "5dc8095976b374bc3439d694047c8aff2f4ccde0ee6730365e3f8ab32551b067"
+      "artifactSha256": "7edb4a12474c08ad60d6d36b39262644c1ad786778a441d82a7d71d9cf2e2d81"
     },
     {
       "manifest": {
@@ -527,7 +625,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "681cdef0a21b5379e6e13158f72d1a6476a72cebd12ff7b30ed7731d79ad73f4"
+      "artifactSha256": "9b113bd2626c16ecddbd82c9f82c459557ffcd1a61222a7c3ddf1c3a9c105298"
     }
   ]
 }

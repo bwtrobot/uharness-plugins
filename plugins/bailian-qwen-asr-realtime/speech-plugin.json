@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "adapter": "speech_remote_ws",
+  "role": "asr",
+  "protocol": "bailian_qwen_asr_realtime_v1",
+  "modelSlug": "qwen3-asr-flash-realtime",
+  "displayModelName": "百炼 Qwen3 ASR Flash Realtime",
+  "defaultEndpoint": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+  "region": "cn-beijing",
+  "vadMode": "server_vad",
+  "requestTimeoutMs": 20000,
+  "supportsRealtime": true
+}

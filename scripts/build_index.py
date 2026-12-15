@@ -42,7 +42,8 @@ ALLOWED_MANIFEST_FIELDS = frozenset(
         "signature",
     }
 )
-ALLOWED_EXECUTION_MODES = frozenset({"none_data_only", "in_process_pure", "sandboxed_subprocess", "remote_mcp"})
+ALLOWED_EXECUTION_MODES = frozenset({"none_data_only", "in_process_pure", "sandboxed_subprocess", "remote_mcp", "remote_speech"})
+ALLOWED_REMOTE_SPEECH_PROTOCOLS = frozenset({"bailian_qwen_asr_realtime_v1", "bailian_qwen_tts_realtime_v1", "funasr_ws_v1"})
 ALLOWED_MCP_TRANSPORTS = frozenset({"stdio", "sse", "streamable_http"})
 FORBIDDEN_SUFFIXES = frozenset(
     {".py", ".pyc", ".pyo", ".sh", ".bash", ".zsh", ".so", ".dylib", ".dll", ".exe", ".bat", ".cmd", ".ps1"}
@@ -126,8 +127,8 @@ def _validate_secret_headers_and_commands(manifest: dict[str, object]) -> None:
     ext_id = manifest.get("extensionId")
     sec_headers = manifest.get("secretHeaders")
     if sec_headers is not None:
-        if manifest.get("executionMode") != "remote_mcp":
-            raise ValueError(f"{ext_id}: secretHeaders 仅限 remote_mcp")
+        if manifest.get("executionMode") not in {"remote_mcp", "remote_speech"}:
+            raise ValueError(f"{ext_id}: secretHeaders 仅限 remote_mcp 或 remote_speech")
         if not isinstance(sec_headers, list) or len(sec_headers) > 8:
             raise ValueError(f"{ext_id}: secretHeaders 最多 8 项")
     cmds = manifest.get("commands")
@@ -234,6 +235,14 @@ def _validate_plugin_descriptors(extension_dir: Path, manifest: dict[str, object
         expected_cap = "speech.recognize" if role == "asr" else ("speech.synthesize" if role == "tts" else "")
         if not expected_cap or expected_cap not in caps or any(c.startswith("decision.") for c in caps):
             raise ValueError(f"{ext_id}: speech-plugin.json role={role!r} 与 capabilities={sorted(caps)} 不匹配")
+        if raw.get("adapter") == "speech_remote_ws":
+            if manifest.get("executionMode") != "remote_speech":
+                raise ValueError(f"{ext_id}: speech_remote_ws 必须声明 executionMode='remote_speech'")
+            if raw.get("protocol") not in ALLOWED_REMOTE_SPEECH_PROTOCOLS:
+                raise ValueError(f"{ext_id}: 不支持的远端语音协议: {raw.get('protocol')!r}")
+            if raw.get("runtimeDeps"):
+                raise ValueError(f"{ext_id}: remote_speech 插件不得声明 runtimeDeps")
+            return
     elif "decision.route" not in caps or any(c.startswith("speech.") for c in caps):
         raise ValueError(f"{ext_id}: 决策插件必须声明 decision.route 且禁止混入 speech.*")
     deps = raw.get("runtimeDeps") or []

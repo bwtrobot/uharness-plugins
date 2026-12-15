@@ -1,8 +1,11 @@
 # uharness-plugins
 
-`uHarness` 官方独立扩展市场仓库（上游：`git@github.com:bwtrobot/uharness-plugins.git`），统一承载 `uHarness` 的四类标准扩展：**模型/综合插件（`plugins/`）**、**Tool-Calling 工具（`tools/`）**、**MCP 服务器（`mcps/`）** 与 **纯数据渐进式技能（`skills/`）**。
+`uHarness` 官方独立扩展市场**开源制品与清单分发仓**（GitHub 上游：`git@github.com:bwtrobot/uharness-plugins.git`；国内官方镜像：`https://gitee.com/bwtrobot/uharness-plugins`），统一承载 `uHarness` 的四类标准扩展：**模型/综合插件（`plugins/`）**、**Tool-Calling 工具（`tools/`）**、**MCP 服务器（`mcps/`）** 与 **纯数据渐进式技能（`skills/`）**。
 
-> **开放插槽契约**：本仓中 `laya-*` 与 `audio8-*` 仅作为官方参考插件模板。uHarness 核心宿主与沙箱支持任意合规第三方插件通过标准 `decision-plugin.json`（`decision.route`）/ `speech-plugin.json`（`speech.recognize` / `speech.synthesize`）与 JSON-RPC v1 协议无缝替代。
+> **开源制品仓与私有源码边界**：
+> - `bwtrobot/uharness` 主宿主仓保持私有，**严禁将任何主仓源码推入本仓**；uHarness 客户端运行时仅消费本仓发布的 `index.json` 与 `dist/*.zip`（并强制 64 位 SHA-256 校验与单调 `indexVersion` 防回滚）。
+> - 本仓所有 `dist/*.zip` 严禁包含裸 `.py`/`.sh`/`.so`/`.dylib`/`.dll`/`.exe` 脚本或原生库；同时诚实声明：当前随包 `tools/*/wheels/*-py3-none-any.whl` 属于 PEP 427 纯 Python wheel，解压后可见对应工具封装的 `.py` 代码。若未来存在需闭源保护的商业插件，须走私有自定义索引或编译态二进制分发。
+> - **开放插槽契约**：本仓中 `laya-*` 与 `audio8-*` 仅作为官方参考插件模板。uHarness 核心宿主与沙箱支持任意合规第三方插件通过标准 `decision-plugin.json`（`decision.route`）/ `speech-plugin.json`（`speech.recognize` / `speech.synthesize`）与 JSON-RPC v1 协议无缝替代。
 
 ## 仓库目录结构（四类扩展兼容）
 

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "adapter": "speech_remote_ws",
+  "role": "asr",
+  "protocol": "funasr_ws_v1",
+  "modelSlug": "funasr-2pass",
+  "displayModelName": "FunASR 2pass 实时语音识别",
+  "defaultEndpoint": "ws://127.0.0.1:10095",
+  "funasrMode": "2pass",
+  "itn": true,
+  "requestTimeoutMs": 20000,
+  "supportsRealtime": true
+}
