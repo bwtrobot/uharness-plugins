@@ -1,0 +1,48 @@
+#!/bin/sh
+set -u
+
+[ "${UHARNESS_BWTON_SYNC_ACTIVE:-0}" = "1" ] && exit 0
+[ "${UHARNESS_SKIP_BWTON_SYNC:-0}" = "1" ] && exit 0
+
+REMOTE_NAME="${1:-}"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -f "$REPO_ROOT/scripts/sync_bwton.py" ] || exit 0
+
+BWTON_REMOTE="$(git config --get bwton.remote 2>/dev/null || printf 'bwton')"
+[ "$REMOTE_NAME" = "$BWTON_REMOTE" ] && exit 0
+git remote get-url "$BWTON_REMOTE" >/dev/null 2>&1 || exit 0
+
+if command -v python3 >/dev/null 2>&1; then
+  PY="python3"
+elif [ -x "$REPO_ROOT/venv/bin/python" ]; then
+  PY="$REPO_ROOT/venv/bin/python"
+else
+  exit 0
+fi
+
+BRANCH_ARGS=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/*)
+      # 删除分支推送（local_sha 为全 0）不触发快照同步。
+      case "$local_sha" in
+        0000000000000000000000000000000000000000) continue ;;
+      esac
+      branch="${remote_ref#refs/heads/}"
+      BRANCH_ARGS="$BRANCH_ARGS --branch $branch"
+      ;;
+  esac
+done
+
+[ -z "$BRANCH_ARGS" ] && exit 0
+
+# shellcheck disable=SC2086
+if ! "$PY" "$REPO_ROOT/scripts/sync_bwton.py" --repo-root "$REPO_ROOT" push --from-hook pre-push --source-remote "$REMOTE_NAME" $BRANCH_ARGS; then
+  STRICT="$(git config --bool --get bwton.strictPush 2>/dev/null || printf 'false')"
+  if [ "$STRICT" = "true" ]; then
+    echo "[bwton-sync] bwton.strictPush=true，已阻止本次 ${REMOTE_NAME} 推送。" >&2
+    exit 1
+  fi
+  echo "[bwton-sync] 警告：自动同步 bwton/镜像未全部完成，但按互不影响策略继续放行本次 ${REMOTE_NAME} 推送。" >&2
+fi
+exit 0
