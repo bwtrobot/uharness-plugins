@@ -1,0 +1,28 @@
+#!/bin/sh
+set -u
+
+[ "${UHARNESS_BWTON_SYNC_ACTIVE:-0}" = "1" ] && exit 0
+[ "${UHARNESS_SKIP_BWTON_SYNC:-0}" = "1" ] && exit 0
+# 仅在切换或新建分支（第 3 个参数为 1）时触发，忽略单文件 checkout。
+[ "${3:-0}" = "1" ] || exit 0
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -f "$REPO_ROOT/scripts/sync_bwton.py" ] || exit 0
+
+BWTON_REMOTE="$(git config --get bwton.remote 2>/dev/null || printf 'bwton')"
+git remote get-url "$BWTON_REMOTE" >/dev/null 2>&1 || exit 0
+
+BRANCH="$(git symbolic-ref --quiet --short HEAD 2>/dev/null)" || exit 0
+
+if command -v python3 >/dev/null 2>&1; then
+  PY="python3"
+elif [ -x "$REPO_ROOT/venv/bin/python" ]; then
+  PY="$REPO_ROOT/venv/bin/python"
+else
+  exit 0
+fi
+
+if ! "$PY" "$REPO_ROOT/scripts/sync_bwton.py" --repo-root "$REPO_ROOT" push --from-hook post-checkout --branch "$BRANCH"; then
+  echo "[bwton-sync] 提示：分支切换已完成，bwton/镜像自动同步未完成（将在下次 pull/push 或 sync 时重试）。" >&2
+fi
+exit 0
