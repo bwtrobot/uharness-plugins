@@ -1,0 +1,27 @@
+{
+  "extensionId": "audio8-asr",
+  "extensionKind": "plugin",
+  "displayName": "Audio8 语音识别插件 (v2)",
+  "version": "0.2.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "speech.recognize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "6071d2f9fb2fcc92804bd805792efb3e533aa94108a8d9fecd563986da2003c1"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "6071d2f9fb2fcc92804bd805792efb3e533aa94108a8d9fecd563986da2003c1"
+  }
+}

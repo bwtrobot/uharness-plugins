@@ -216,6 +216,23 @@ def compute_payload_sha256(extension_dir: Path) -> str:
     return digest.hexdigest()
 
 
+def _validate_v2_provider_fields(ext_id: str, raw: dict[str, object], is_speech: bool) -> None:
+    schema_ver = raw.get("schemaVersion")
+    if schema_ver not in {None, 1, "1", 2, "2"}:
+        raise ValueError(f"{ext_id}: 不支持的 schemaVersion: {schema_ver!r}")
+    if schema_ver in {2, "2"}:
+        ep = str(raw.get("providerEntry") or "")
+        if not _SAFE_ENTRYPOINT_RE.fullmatch(ep) or ep.split(".")[0].lower() in (_FORBIDDEN_STDLIB | {"uharness"}):
+            raise ValueError(f"{ext_id}: v2 providerEntry 非法: {ep!r}")
+        actions = raw.get("actions")
+        if actions is not None:
+            if not isinstance(actions, list):
+                raise ValueError(f"{ext_id}: actions 必须是数组")
+            for act in actions:
+                if not isinstance(act, dict) or act.get("actionId") != "read_aloud" or not is_speech:
+                    raise ValueError(f"{ext_id}: 非法声明式动作: {act!r}")
+
+
 def _validate_plugin_descriptors(extension_dir: Path, manifest: dict[str, object]) -> None:
     ext_id = str(manifest.get("extensionId") or "")
     caps = set(manifest.get("capabilities") or ())
@@ -227,12 +244,15 @@ def _validate_plugin_descriptors(extension_dir: Path, manifest: dict[str, object
     raw = json.loads(desc_files[0].read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"{ext_id}: 描述符必须是 JSON 对象")
+    is_speech = desc_files[0].name == "speech-plugin.json"
+    _validate_v2_provider_fields(ext_id, raw, is_speech)
     slug = raw.get("modelSlug")
     if not isinstance(slug, str) or ".." in slug or not _ID_RE.fullmatch(slug):
         raise ValueError(f"{ext_id}: modelSlug 格式无效: {slug!r}")
-    if desc_files[0].name == "speech-plugin.json":
+    if is_speech:
         role = str(raw.get("role") or "").strip().lower()
-        expected_cap = "speech.recognize" if role == "asr" else ("speech.synthesize" if role == "tts" else "")
+        role_short = "asr" if role in {"asr", "speech.recognize"} else ("tts" if role in {"tts", "speech.synthesize"} else "")
+        expected_cap = "speech.recognize" if role_short == "asr" else ("speech.synthesize" if role_short == "tts" else "")
         if not expected_cap or expected_cap not in caps or any(c.startswith("decision.") for c in caps):
             raise ValueError(f"{ext_id}: speech-plugin.json role={role!r} 与 capabilities={sorted(caps)} 不匹配")
         if raw.get("adapter") == "speech_remote_ws":
@@ -274,7 +294,7 @@ def _validate_runtime_deps(ext_id: str, deps: object, *, extension_kind: str, wh
     if extension_kind in {"tool", "mcp"} and wheel_names is not None and not deps:
         raise ValueError(f"{ext_id}: 携带 wheels/ 的 tool/mcp 必须声明非空 runtimeDeps")
     allowed = (
-        ALLOWED_ML_RUNTIME_PACKAGES
+        (ALLOWED_ML_RUNTIME_PACKAGES | (wheel_names or frozenset()))
         if extension_kind == "plugin"
         else (wheel_names if wheel_names is not None else ALLOWED_TOOL_MCP_RUNTIME_PACKAGES)
     )

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "role": "decision.route",
+  "capability": "decision.route",
+  "providerEntry": "my_decision_provider.worker",
+  "modelSlug": "my-decision-v2",
+  "modelRepo": "builtin/my-decision",
+  "displayModelName": "My Decision Provider v2",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true,
+    "supportsEvaluate": true
+  },
+  "runtimeDeps": []
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.recognize",
+  "capability": "speech.recognize",
+  "providerEntry": "uharness_audio8_provider.asr_worker",
+  "modelSlug": "audio8-asr",
+  "modelRepo": "Edge0/ark-asr-0.6b-int8-onnx",
+  "displayModelName": "Audio8 / ARK-ASR 0.6B v2 (ONNX INT8)",
+  "requestTimeoutMs": 120000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "auto",
+  "defaultPrecisionMode": "fp4_auto",
+  "bundledWeightsSubdir": "weights",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true
+  },
+  "runtimeDeps": [
+    "uharness-audio8-provider==0.2.0",
+    "onnxruntime",
+    "tokenizers>=0.21,<0.24",
+    "numpy",
+    "soundfile",
+    "huggingface-hub",
+    "modelscope",
+    "transformers>=4.57.0,<5"
+  ]
+}

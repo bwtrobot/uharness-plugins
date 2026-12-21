@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.synthesize",
+  "capability": "speech.synthesize",
+  "providerEntry": "my_tts_provider.worker",
+  "modelSlug": "my-tts-v2",
+  "modelRepo": "builtin/my-tts",
+  "displayModelName": "My TTS Provider v2",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true,
+    "supportsStreamingSynthesis": true
+  },
+  "actions": [
+    {
+      "actionId": "read_aloud",
+      "appliesTo": "completed_assistant_message"
+    }
+  ],
+  "runtimeDeps": []
+}

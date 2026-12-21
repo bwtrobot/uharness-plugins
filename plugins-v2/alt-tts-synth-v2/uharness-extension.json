@@ -1,0 +1,27 @@
+{
+  "extensionId": "alt-tts-synth-v2",
+  "extensionKind": "plugin",
+  "displayName": "独立共振峰合成引擎 (v2 示例)",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "speech.synthesize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+  }
+}

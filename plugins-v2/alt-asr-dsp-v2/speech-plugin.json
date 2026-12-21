@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.recognize",
+  "capability": "speech.recognize",
+  "providerEntry": "alt_asr_engine.worker",
+  "modelSlug": "alt-asr-dsp-v2",
+  "modelRepo": "builtin/alt-asr",
+  "displayModelName": "独立声学特征识别引擎 (v2)",
+  "requestTimeoutMs": 15000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "cpu",
+  "defaultPrecisionMode": "fp32",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true
+  },
+  "runtimeDeps": [
+    "alt-asr-engine==0.1.0"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.synthesize",
+  "capability": "speech.synthesize",
+  "providerEntry": "uharness_audio8_provider.tts_worker",
+  "modelSlug": "audio8-tts",
+  "modelRepo": "stephvax/audio8-tts-realistic-0.6b-onnx-int4",
+  "displayModelName": "Audio8 TTS 0.6B v2 (ONNX INT4)",
+  "requestTimeoutMs": 120000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "auto",
+  "defaultPrecisionMode": "fp4_auto",
+  "bundledWeightsSubdir": "weights",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true,
+    "supportsStreamingSynthesis": true,
+    "supportsVoiceProfile": true
+  },
+  "actions": [
+    {
+      "actionId": "read_aloud",
+      "appliesTo": "completed_assistant_message"
+    }
+  ],
+  "runtimeDeps": [
+    "uharness-audio8-provider==0.2.0",
+    "onnxruntime",
+    "tokenizers>=0.21,<0.24",
+    "numpy",
+    "soundfile",
+    "huggingface-hub",
+    "modelscope"
+  ]
+}

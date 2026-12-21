@@ -1,0 +1,27 @@
+{
+  "extensionId": "alt-asr-dsp-v2",
+  "extensionKind": "plugin",
+  "displayName": "独立声学特征识别引擎 (v2 示例)",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "speech.recognize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+  }
+}

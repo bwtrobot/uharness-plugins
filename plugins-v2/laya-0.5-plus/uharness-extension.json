@@ -1,0 +1,27 @@
+{
+  "extensionId": "laya-0.5-plus",
+  "extensionKind": "plugin",
+  "displayName": "Laya 0.5 Plus 决策插件 (v2)",
+  "version": "0.2.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "decision.route"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "b1ff63a79f4d25f9fa622bf21c7c4f4cd58895398a1ac272eca9fab8109dd260"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "b1ff63a79f4d25f9fa622bf21c7c4f4cd58895398a1ac272eca9fab8109dd260"
+  }
+}

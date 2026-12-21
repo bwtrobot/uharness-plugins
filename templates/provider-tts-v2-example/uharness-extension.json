@@ -1,0 +1,27 @@
+{
+  "extensionId": "provider-tts-v2-example",
+  "extensionKind": "plugin",
+  "displayName": "TTS v2 提供方模板",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "speech.synthesize"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

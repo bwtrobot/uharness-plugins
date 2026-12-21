@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "role": "decision.route",
+  "capability": "decision.route",
+  "providerEntry": "alt_decision_engine.worker",
+  "modelSlug": "alt-decision-rule-v2",
+  "modelRepo": "builtin/alt-decision",
+  "displayModelName": "独立词法决策引擎 (v2)",
+  "requestTimeoutMs": 10000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "cpu",
+  "defaultPrecisionMode": "fp32",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true,
+    "supportsEvaluate": true
+  },
+  "runtimeDeps": [
+    "alt-decision-engine==0.1.0"
+  ]
+}

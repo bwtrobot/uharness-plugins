@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.recognize",
+  "capability": "speech.recognize",
+  "providerEntry": "my_asr_provider.worker",
+  "modelSlug": "my-asr-v2",
+  "modelRepo": "builtin/my-asr",
+  "displayModelName": "My ASR Provider v2",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true
+  },
+  "runtimeDeps": []
+}

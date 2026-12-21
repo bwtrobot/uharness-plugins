@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "role": "speech.synthesize",
+  "capability": "speech.synthesize",
+  "providerEntry": "alt_tts_engine.worker",
+  "modelSlug": "alt-tts-synth-v2",
+  "modelRepo": "builtin/alt-tts",
+  "displayModelName": "独立共振峰合成引擎 (v2)",
+  "requestTimeoutMs": 15000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "cpu",
+  "defaultPrecisionMode": "fp32",
+  "bundledWheelsSubdir": "wheels",
+  "supportedVoices": [
+    {
+      "id": "neutral_synth",
+      "label": "中性合成音色"
+    },
+    {
+      "id": "bright_synth",
+      "label": "明亮合成音色"
+    }
+  ],
+  "defaultVoice": "neutral_synth",
+  "features": {
+    "supportsWarmup": true,
+    "supportsStreamingSynthesis": true
+  },
+  "actions": [
+    {
+      "actionId": "read_aloud",
+      "appliesTo": "completed_assistant_message"
+    }
+  ],
+  "runtimeDeps": [
+    "alt-tts-engine==0.1.0"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "role": "decision.route",
+  "capability": "decision.route",
+  "providerEntry": "uharness_laya_provider.worker",
+  "modelSlug": "laya-0.5-plus",
+  "modelRepo": "convaiinnovations/laya",
+  "displayModelName": "Laya 0.5 Plus v2 (Autonomous Wheel)",
+  "requestTimeoutMs": 60000,
+  "maxLineBytes": 524288,
+  "defaultDeviceMode": "auto",
+  "defaultPrecisionMode": "fp4_auto",
+  "bundledWeightsSubdir": "weights",
+  "bundledWheelsSubdir": "wheels",
+  "features": {
+    "supportsWarmup": true,
+    "supportsEvaluate": true
+  },
+  "runtimeDeps": [
+    "uharness-laya-provider==0.2.0",
+    "laya",
+    "onnxruntime",
+    "torch",
+    "transformers",
+    "safetensors",
+    "tokenizers",
+    "huggingface-hub",
+    "modelscope"
+  ]
+}

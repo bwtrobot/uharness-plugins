@@ -1,0 +1,27 @@
+{
+  "extensionId": "alt-decision-rule-v2",
+  "extensionKind": "plugin",
+  "displayName": "独立词法决策引擎 (v2 示例)",
+  "version": "0.1.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "decision.route"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "extensionId": "laya-multilingual",
+  "extensionKind": "plugin",
+  "displayName": "Laya Multilingual 决策插件 (v2)",
+  "version": "0.2.0",
+  "hostApiVersion": "1",
+  "trustTier": "verified_market",
+  "executionMode": "sandboxed_subprocess",
+  "permissions": [
+    "process_spawn",
+    "workspace_read"
+  ],
+  "capabilities": [
+    "decision.route"
+  ],
+  "capabilitySchemas": {},
+  "skills": [],
+  "mcpServers": [],
+  "dependencies": [],
+  "integrity": {
+    "sha256": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+  },
+  "signature": {
+    "algorithm": "sha256-digest",
+    "value": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+  }
+}

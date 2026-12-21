@@ -1,0 +1,725 @@
+{
+  "indexVersion": 11,
+  "capabilitySchemaVersion": 2,
+  "expiresAt": "2027-12-21T05:38:05Z",
+  "extensions": [
+    {
+      "manifest": {
+        "extensionId": "audio8-asr",
+        "extensionKind": "plugin",
+        "displayName": "Audio8 语音识别插件 (v2)",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "6071d2f9fb2fcc92804bd805792efb3e533aa94108a8d9fecd563986da2003c1"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "6071d2f9fb2fcc92804bd805792efb3e533aa94108a8d9fecd563986da2003c1"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.2.0.zip",
+      "artifactSha256": "adeed66032aa41aaca3d0441754c67ddb5ad03b786042c7394038aaeb0220906"
+    },
+    {
+      "manifest": {
+        "extensionId": "audio8-tts",
+        "extensionKind": "plugin",
+        "displayName": "Audio8 语音合成插件 (v2)",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "speech.synthesize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "6df428475a03a96ace70285e66fca6599ba14d9a3ae4d62949a0b3e609d89ed5"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "6df428475a03a96ace70285e66fca6599ba14d9a3ae4d62949a0b3e609d89ed5"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.2.0.zip",
+      "artifactSha256": "7274d67f702fabb37b1a20834da8e1b29fae091c7845aee95a694ea35be556e3"
+    },
+    {
+      "manifest": {
+        "extensionId": "bailian-qwen-asr-realtime",
+        "extensionKind": "plugin",
+        "displayName": "百炼 Qwen3 实时语音识别插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "secretHeaders": [
+          {
+            "name": "Authorization",
+            "description": "百炼 API Key（格式：Bearer sk-xxx），仅由宿主机安全注入加密 WSS 握手",
+            "required": true
+          }
+        ],
+        "integrity": {
+          "sha256": "f1ffb96736628dc476ad1810d57cef7809bf2da4c369da48bd17c5a65f34ea47"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f1ffb96736628dc476ad1810d57cef7809bf2da4c369da48bd17c5a65f34ea47"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-asr-realtime-0.1.0.zip",
+      "artifactSha256": "493016f1ffdd9f4bc6111392070a94da2dbb2d3c38ed45a90985cb8e743b43a0"
+    },
+    {
+      "manifest": {
+        "extensionId": "bailian-qwen-tts-realtime",
+        "extensionKind": "plugin",
+        "displayName": "百炼 Qwen3 实时语音合成插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.synthesize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "secretHeaders": [
+          {
+            "name": "Authorization",
+            "description": "百炼 API Key（格式：Bearer sk-xxx），仅由宿主机安全注入加密 WSS 握手",
+            "required": true
+          }
+        ],
+        "integrity": {
+          "sha256": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "d92e6b4be79af320d0694d3bde9375aa35ca0b799cbf9d846b3f8d5d58c4ec68"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-tts-realtime-0.1.0.zip",
+      "artifactSha256": "32e6e23d19c797513c0a7bb7f73dab3b7a237f6d57ed655fe4beb7792753aed2"
+    },
+    {
+      "manifest": {
+        "extensionId": "funasr-remote-ws-asr",
+        "extensionKind": "plugin",
+        "displayName": "FunASR 远端实时语音识别插件",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "remote_speech",
+        "permissions": [],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "3597f15e64db2af68075c55c64d81d361b3beba10d9db014b2c0a45588923417"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/funasr-remote-ws-asr-0.1.0.zip",
+      "artifactSha256": "f9b0423b20eb8aa5da7c9388bfb9bab56ad7c04aad367cfb60094175e7f4f176"
+    },
+    {
+      "manifest": {
+        "extensionId": "laya-0.5-plus",
+        "extensionKind": "plugin",
+        "displayName": "Laya 0.5 Plus 决策插件 (v2)",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "decision.route"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "b1ff63a79f4d25f9fa622bf21c7c4f4cd58895398a1ac272eca9fab8109dd260"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "b1ff63a79f4d25f9fa622bf21c7c4f4cd58895398a1ac272eca9fab8109dd260"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.2.0.zip",
+      "artifactSha256": "970add5b4574c0823950be7934811a625b0607b169dadeb575ff6d930c87567a"
+    },
+    {
+      "manifest": {
+        "extensionId": "laya-multilingual",
+        "extensionKind": "plugin",
+        "displayName": "Laya Multilingual 决策插件 (v2)",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "decision.route"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.2.0.zip",
+      "artifactSha256": "43726f2f175572c2de0ef817a3f7a6045aa5ae4a0e7c7916c9890fd5b0de68a9"
+    },
+    {
+      "manifest": {
+        "extensionId": "calculator-asteval",
+        "extensionKind": "tool",
+        "displayName": "算术求值沙箱工具",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "calc.evaluate"
+        ],
+        "capabilitySchemas": {
+          "calc.evaluate": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f741435db0cb732f5c64d36f80766a05bb0767d3f2a1914ddab9a47c1e4cc153"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
+      "artifactSha256": "fde943f6e0fc604b6b458fe1d2d563b0b0aaee2ac55d2f22202e49c54f88445a"
+    },
+    {
+      "manifest": {
+        "extensionId": "container-host-monitor",
+        "extensionKind": "tool",
+        "displayName": "容器与宿主机资源监控工具",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "host.resources.read"
+        ],
+        "capabilitySchemas": {
+          "host.resources.read": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "288b012984ff03ce132b2f144d479749d17edab798a7246e35d60e7d36a11b48"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
+      "artifactSha256": "ff0b80b0c72e0fcd8c9de8e8968da9ce7d4616a8fa9fa48d405aabf041763dde"
+    },
+    {
+      "manifest": {
+        "extensionId": "foxglove-robot-bridge",
+        "extensionKind": "tool",
+        "displayName": "Foxglove 机器人观测与安全控制桥",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "foxglove.image.read",
+          "foxglove.odom.read",
+          "foxglove.cmd_vel.publish",
+          "foxglove.estop"
+        ],
+        "capabilitySchemas": {
+          "foxglove.image.read": {
+            "type": "object",
+            "description": "从工作区已配置的 Foxglove 机器人相机读取最新图像帧，用于多模态视觉分析。target 与 topic 均为可选字段；直接传空对象 {} 即使用工作区默认允许的机器人地址与相机话题。",
+            "properties": {
+              "target": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "可选覆盖：必须是白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略，切勿填写设备别名。"
+              },
+              "topic": {
+                "type": "string",
+                "maxLength": 128,
+                "description": "可选覆盖：ROS 图像话题名；未知时请省略以使用工作区默认话题。"
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.odom.read": {
+            "type": "object",
+            "description": "读取机器人当前里程计位置与速度状态。target 与 topic 均为可选字段，通常传空对象 {} 即可。",
+            "properties": {
+              "target": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
+              },
+              "topic": {
+                "type": "string",
+                "maxLength": 128,
+                "description": "可选覆盖：ROS 里程计话题名；未知时请省略以使用默认话题。"
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.cmd_vel.publish": {
+            "type": "object",
+            "description": "向允许的机器人发布受安全限幅保护的 Twist 速度指令（/cmd_vel）。target 与 topic 为可选字段，未知时请省略。",
+            "properties": {
+              "linearX": {
+                "type": "number",
+                "description": "前进/后退线速度 (m/s)，受工作区安全阈值限制。"
+              },
+              "linearY": {
+                "type": "number",
+                "description": "横向线速度 (m/s)，全向底盘使用。"
+              },
+              "angularZ": {
+                "type": "number",
+                "description": "绕 Z 轴角速度 (rad/s)。"
+              },
+              "durationMs": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 5000,
+                "description": "单次脉冲持续时间 (ms)，范围 100-5000。"
+              },
+              "targetDistanceMeters": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 2.5,
+                "description": "可选安全位移预算 (m)，范围 0.05-2.5。"
+              },
+              "target": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
+              },
+              "topic": {
+                "type": "string",
+                "maxLength": 128,
+                "description": "可选覆盖：速度控制话题名；未知时请省略。"
+              }
+            },
+            "additionalProperties": false
+          },
+          "foxglove.estop": {
+            "type": "object",
+            "description": "立即向机器人发送零速度急停（E-STOP）指令。target 为可选字段，未知时请省略。",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "description": "可选急停原因说明。"
+              },
+              "target": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "可选覆盖：白名单允许的 ws:// 或 wss:// WebSocket 地址；未知时请省略。"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "ae815a30a568a87fa8b3fb184aeeff129b401701dc0f10d0f6a2d1d4434aeace"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.2.0.zip",
+      "artifactSha256": "11deb986e8a3d7463a3f87f4aff7ca5a69cca81bc0f4ab6dd49d815b4e683db8"
+    },
+    {
+      "manifest": {
+        "extensionId": "sag2-knowledge-base",
+        "extensionKind": "tool",
+        "displayName": "SAG2 本地知识库检索工具",
+        "version": "0.2.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "kb.search"
+        ],
+        "capabilitySchemas": {
+          "kb.search": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "subdir": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "topK": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "f790c6ae148598287c94ade050255cb39951462f403394fe67d187c7bb0cd838"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f790c6ae148598287c94ade050255cb39951462f403394fe67d187c7bb0cd838"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.2.0.zip",
+      "artifactSha256": "9cac75d22ed9248f1e9b107e8e5ca322146f2bcbac986112d1912453f3bf8da1"
+    },
+    {
+      "manifest": {
+        "extensionId": "mcp-time-stdio",
+        "extensionKind": "mcp",
+        "displayName": "Time MCP（本地沙箱 stdio）",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn"
+        ],
+        "capabilities": [
+          "mcp.time-local.get_current_time",
+          "mcp.time-local.convert_time"
+        ],
+        "capabilitySchemas": {
+          "mcp.time-local.get_current_time": {
+            "type": "object",
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "timezone"
+            ],
+            "additionalProperties": false
+          },
+          "mcp.time-local.convert_time": {
+            "type": "object",
+            "properties": {
+              "source_timezone": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "target_timezone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_timezone",
+              "time",
+              "target_timezone"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skills": [],
+        "mcpServers": [
+          {
+            "serverId": "time-local",
+            "transport": "stdio",
+            "command": "python3",
+            "args": [
+              "-m",
+              "uharness_mcp_time"
+            ]
+          }
+        ],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "2186944a0e4dba253988ec3d99f9be3d4eecacff287cf7665749650e7e735302"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
+      "artifactSha256": "d4f3dc5d9d5da15697e08c1b0a1826dc20031669f6fa1a70e283c27a8176024a"
+    },
+    {
+      "manifest": {
+        "extensionId": "uharness-decision-guide",
+        "extensionKind": "skill",
+        "displayName": "uHarness 决策与插件排障指南",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "none_data_only",
+        "permissions": [],
+        "capabilities": [],
+        "capabilitySchemas": {},
+        "skills": [
+          "uharness-decision-guide"
+        ],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "25555c0fbdd59475a1a624ea77085fe599fc8cb76603632d791b4b43b15bca45"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "25555c0fbdd59475a1a624ea77085fe599fc8cb76603632d791b4b43b15bca45"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
+      "artifactSha256": "d030eb65a670874d6319d455731f374d46bfd2ec88b4d1c70d2754706f64c038"
+    },
+    {
+      "manifest": {
+        "extensionId": "unitree-open-curtain",
+        "extensionKind": "skill",
+        "displayName": "宇树 R1D 拉窗帘技能包",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "none_data_only",
+        "permissions": [
+          "knowledge_read"
+        ],
+        "capabilities": [],
+        "skills": [
+          "unitree-open-curtain"
+        ],
+        "mcpServers": [],
+        "dependencies": [],
+        "commands": [
+          {
+            "name": "curtain-checklist",
+            "description": "输出宇树 R1D 拉窗帘前安全检查清单（零模型消耗）",
+            "inputHint": "<目标状态>",
+            "template": "R1D 安全核对（目标：{{input}}）：1. 确认双臂工作空间无障碍物；2. 启用末端力控限幅；3. 通过 @skill:unitree-open-curtain 获取标准姿态流程。"
+          }
+        ],
+        "integrity": {
+          "sha256": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "dce5df0e88ee494492fac0afaec724b967a965332f95b6134ff0ff0095ac4813"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
+      "artifactSha256": "0c30c0191d677a72a0e293ee3d1213d2d48cc11d12be517e62a20fc4d887c5f7"
+    },
+    {
+      "manifest": {
+        "extensionId": "alt-asr-dsp-v2",
+        "extensionKind": "plugin",
+        "displayName": "独立声学特征识别引擎 (v2 示例)",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "speech.recognize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-asr-dsp-v2-0.1.0.zip",
+      "artifactSha256": "f8fef5820bf033c792d43c93ceb46b739a404cab3f8ab8a808ac1762b3f17c2b"
+    },
+    {
+      "manifest": {
+        "extensionId": "alt-decision-rule-v2",
+        "extensionKind": "plugin",
+        "displayName": "独立词法决策引擎 (v2 示例)",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "decision.route"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-decision-rule-v2-0.1.0.zip",
+      "artifactSha256": "995ec761468036eb1e9df1f21324bdfc6ee651ba78fbf240505f2a514e7f00fa"
+    },
+    {
+      "manifest": {
+        "extensionId": "alt-tts-synth-v2",
+        "extensionKind": "plugin",
+        "displayName": "独立共振峰合成引擎 (v2 示例)",
+        "version": "0.1.0",
+        "hostApiVersion": "1",
+        "trustTier": "verified_market",
+        "executionMode": "sandboxed_subprocess",
+        "permissions": [
+          "process_spawn",
+          "workspace_read"
+        ],
+        "capabilities": [
+          "speech.synthesize"
+        ],
+        "capabilitySchemas": {},
+        "skills": [],
+        "mcpServers": [],
+        "dependencies": [],
+        "integrity": {
+          "sha256": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+        },
+        "signature": {
+          "algorithm": "sha256-digest",
+          "value": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+        }
+      },
+      "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-tts-synth-v2-0.1.0.zip",
+      "artifactSha256": "97ef582e63da3124dee186e27a33908ed491d56bebdb2ffb5dc203893faa49dc"
+    }
+  ]
+}
