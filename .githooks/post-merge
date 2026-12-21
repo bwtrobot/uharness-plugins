@@ -21,6 +21,6 @@ else
 fi
 
 if ! "$PY" "$REPO_ROOT/scripts/sync_bwton.py" --repo-root "$REPO_ROOT" push --from-hook post-merge --branch "$BRANCH"; then
-  echo "[bwton-sync] 提示：merge/pull 已完成，bwton 自动同步未完成（将在下次 push 或 sync 时重试）。" >&2
+  echo "[bwton-sync] 提示：merge/pull 已完成，bwton/镜像自动同步未完成（将在下次 push 或 sync 时重试）。" >&2
 fi
 exit 0

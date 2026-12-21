@@ -298,6 +298,74 @@ class SyncBwtonIntegrationTest(unittest.TestCase):
         self.assertEqual(_run_git(self.origin_bare, "show", "refs/heads/feature/dev:from_bwton_3way.txt").stdout, "ok\n")
         self.assertEqual(_run_git(gitee_bare, "show", "refs/heads/feature/dev:from_bwton_3way.txt").stdout, "ok\n")
 
+    def test_checkout_new_remote_branch_auto_syncs_to_bwton_and_mirrors(self) -> None:
+        gitee_bare = self.tmp / "gitee.git"
+        _run_git(self.tmp, "init", "--bare", "--initial-branch=main", str(gitee_bare))
+        _run_git(self.work_origin, "remote", "add", "gitee", str(gitee_bare))
+        _run_git(self.work_origin, "push", "gitee", "main")
+        self.assertEqual(sync_bwton.main(["--repo-root", str(self.work_origin), "push"]), 0)
+
+        # 远端 origin 新建分支 feat/from-origin（此时 bwton 与 gitee 均没有该分支）。
+        peer_origin = self.tmp / "peer-origin"
+        _run_git(self.tmp, "clone", str(self.origin_bare), str(peer_origin))
+        _run_git(peer_origin, "config", "user.name", "bufanqi")
+        _run_git(peer_origin, "config", "user.email", "fanqbu@163.com")
+        _run_git(peer_origin, "checkout", "-b", "feat/from-origin", "main")
+        (peer_origin / "remote_new.txt").write_text("hello\n", encoding="utf-8")
+        _run_git(peer_origin, "add", "remote_new.txt")
+        _run_git(peer_origin, "commit", "-m", "feat: new branch on origin")
+        _run_git(peer_origin, "push", "origin", "feat/from-origin")
+
+        _run_git(self.work_origin, "fetch", "origin")
+        co_proc = _run_git(self.work_origin, "checkout", "-b", "feat/from-origin", "origin/feat/from-origin")
+        self.assertIn("已同步至 bwton/feat/from-origin", co_proc.stdout + co_proc.stderr)
+        self.assertEqual(_run_git(self.bwton_bare, "show", "refs/heads/feat/from-origin:remote_new.txt").stdout, "hello\n")
+        self.assertEqual(_run_git(gitee_bare, "show", "refs/heads/feat/from-origin:remote_new.txt").stdout, "hello\n")
+
+        # 切到纯本地未跟踪分支时，不应提前推送到 origin/gitee。
+        _run_git(self.work_origin, "checkout", "-b", "feat/local-scratch", "main")
+        self.assertEqual(_run_git(self.origin_bare, "rev-parse", "--verify", "--quiet", "refs/heads/feat/local-scratch", check=False).returncode, 1)
+        self.assertEqual(_run_git(gitee_bare, "rev-parse", "--verify", "--quiet", "refs/heads/feat/local-scratch", check=False).returncode, 1)
+
+    def test_pull_merge_and_pull_rebase_auto_sync_to_bwton_and_mirrors(self) -> None:
+        gitee_bare = self.tmp / "gitee.git"
+        _run_git(self.tmp, "init", "--bare", "--initial-branch=main", str(gitee_bare))
+        _run_git(self.work_origin, "remote", "add", "gitee", str(gitee_bare))
+        _run_git(self.work_origin, "push", "gitee", "main")
+        _run_git(self.work_origin, "push", "gitee", "feature/dev")
+        self.assertEqual(sync_bwton.main(["--repo-root", str(self.work_origin), "push"]), 0)
+
+        # 1) 另一端推送新提交到 origin/feature/dev，本机 git pull（fast-forward/post-merge）自动同步 bwton 与 gitee。
+        peer_origin = self.tmp / "peer-origin-pull"
+        _run_git(self.tmp, "clone", "-b", "feature/dev", str(self.origin_bare), str(peer_origin))
+        _run_git(peer_origin, "config", "user.name", "bufanqi")
+        _run_git(peer_origin, "config", "user.email", "fanqbu@163.com")
+        (peer_origin / "pulled_ff.txt").write_text("ff\n", encoding="utf-8")
+        _run_git(peer_origin, "add", "pulled_ff.txt")
+        _run_git(peer_origin, "commit", "-m", "feat: remote ff commit")
+        _run_git(peer_origin, "push", "origin", "feature/dev")
+
+        pull_proc = _run_git(self.work_origin, "pull", "origin", "feature/dev")
+        self.assertIn("已同步至 bwton/feature/dev", pull_proc.stdout + pull_proc.stderr)
+        self.assertEqual(_run_git(self.bwton_bare, "show", "refs/heads/feature/dev:pulled_ff.txt").stdout, "ff\n")
+        self.assertEqual(_run_git(gitee_bare, "show", "refs/heads/feature/dev:pulled_ff.txt").stdout, "ff\n")
+
+        # 2) git pull --rebase（post-rewrite rebase）自动同步 bwton、origin 与 gitee。
+        (peer_origin / "pulled_rebase.txt").write_text("rebased-remote\n", encoding="utf-8")
+        _run_git(peer_origin, "add", "pulled_rebase.txt")
+        _run_git(peer_origin, "commit", "-m", "feat: remote commit before rebase")
+        _run_git(peer_origin, "push", "origin", "feature/dev")
+
+        (self.work_origin / "local_rebased.txt").write_text("local-ahead\n", encoding="utf-8")
+        _run_git(self.work_origin, "add", "local_rebased.txt")
+        _run_git(self.work_origin, "commit", "-m", "feat: local commit before rebase", env_extra={"UHARNESS_SKIP_BWTON_SYNC": "1"})
+
+        rebase_proc = _run_git(self.work_origin, "pull", "--rebase", "origin", "feature/dev")
+        self.assertIn("已同步至 bwton/feature/dev", rebase_proc.stdout + rebase_proc.stderr)
+        self.assertEqual(_run_git(self.bwton_bare, "show", "refs/heads/feature/dev:local_rebased.txt").stdout, "local-ahead\n")
+        self.assertEqual(_run_git(self.origin_bare, "show", "refs/heads/feature/dev:local_rebased.txt").stdout, "local-ahead\n")
+        self.assertEqual(_run_git(gitee_bare, "show", "refs/heads/feature/dev:local_rebased.txt").stdout, "local-ahead\n")
+
 
 if __name__ == "__main__":
     unittest.main()

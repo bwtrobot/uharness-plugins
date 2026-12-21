@@ -7,7 +7,7 @@
    携带 Synced-Source-Commit 尾注以支持跨机器识别同步基点。
 3. 反向同步（bwton -> local）：拉取 bwton 上新增的提交，通过 git merge-tree 三方合并应用到本地分支，
    以 fanqbu@163.com 生成同步提交并记录 Synced-Source-Commit，避免双向回环重复提交。
-4. 配合 .githooks/（post-commit / pre-push / post-merge）在 commit 与 push origin 时自动执行正向同步。
+4. 配合 .githooks/（post-commit / post-checkout / post-merge / post-rewrite / pre-push）自动执行同步。
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ DEFAULT_BWTON_NAME = "bufanqi"
 DEFAULT_BWTON_EMAIL = "bufanqi@bwton.com"
 DEFAULT_ORIGIN_NAME = "bufanqi"
 DEFAULT_ORIGIN_EMAIL = "fanqbu@163.com"
-HOOK_NAMES = ("post-commit", "pre-push", "post-merge")
+HOOK_NAMES = ("post-commit", "pre-push", "post-merge", "post-checkout", "post-rewrite")
 
 _TRAILER_SOURCE_RE = re.compile(r"^Synced-Source-Commit:\s*([0-9a-fA-F]{7,40})\s*$", re.MULTILINE)
 _LEGACY_SNAPSHOT_RE = re.compile(
@@ -576,18 +576,43 @@ def _advance_local_branch(cfg: SyncConfig, branch: str, new_sha: str) -> None:
         _git(cfg.repo_root, "branch", "-f", branch, new_sha)
 
 
+def _branch_has_upstream(repo_root: Path, branch: str) -> bool:
+    proc = _git(repo_root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", f"{branch}@{{upstream}}", check=False)
+    return proc.returncode == 0
+
+
+def _is_branch_locally_synced(cfg: SyncConfig, branch: str, *, check_mirrors: bool) -> bool:
+    """基于本地跟踪引用快速判断分支是否已与 bwton 及镜像对齐，避免切分支时触发无谓网络请求。"""
+    local_sha = _ref_sha(cfg.repo_root, f"refs/heads/{branch}")
+    bwton_sha = _ref_sha(cfg.repo_root, f"refs/remotes/{cfg.bwton_remote}/{branch}")
+    if not local_sha or not bwton_sha:
+        return False
+    if _ref_sha(cfg.repo_root, f"refs/bwton-sync/local/{branch}") != local_sha:
+        if _tree_sha(cfg.repo_root, local_sha) != _tree_sha(cfg.repo_root, bwton_sha):
+            return False
+    if check_mirrors:
+        for remote in cfg.mirror_remotes:
+            if _remote_exists(cfg.repo_root, remote) and _ref_sha(cfg.repo_root, f"refs/remotes/{remote}/{branch}") != local_sha:
+                return False
+    return True
+
+
 def push_branch_to_mirrors(
     cfg: SyncConfig,
     branch: str,
     *,
     exclude_remote: str = "",
+    skip_if_matching_sha: bool = False,
     dry_run: bool = False,
 ) -> list[str]:
     """将本地分支同步推送到非 bwton 镜像远端（如 origin / gitee）。"""
+    local_sha = _ref_sha(cfg.repo_root, f"refs/heads/{branch}") if skip_if_matching_sha else None
     targets = [r for r in cfg.mirror_remotes if r != exclude_remote and _remote_exists(cfg.repo_root, r)]
     results: list[str] = []
     errors: list[str] = []
     for remote in targets:
+        if local_sha and _ref_sha(cfg.repo_root, f"refs/remotes/{remote}/{branch}") == local_sha:
+            continue
         if dry_run:
             results.append(f"[bwton-sync] [dry-run] {branch}: 将推送至镜像远端 {remote}/{branch}")
             continue
@@ -873,16 +898,27 @@ def main(argv: list[str] | None = None) -> int:
 
             mirror_errors: list[str] = []
             for branch in target_branches:
-                print(push_branch_to_bwton(cfg, branch, dry_run=args.dry_run, fetch=fetch_each))
+                has_upstream = _branch_has_upstream(cfg.repo_root, branch)
                 should_sync_mirrors = args.push_mirrors or (
-                    args.from_hook == "pre-push" and cfg.sync_mirrors_on_push and len(cfg.mirror_remotes) > 1
+                    cfg.sync_mirrors_on_push
+                    and len(cfg.mirror_remotes) >= 1
+                    and (
+                        args.from_hook in ("pre-push", "post-merge", "post-rewrite")
+                        or (args.from_hook == "post-checkout" and has_upstream)
+                    )
                 )
+                if args.from_hook == "post-checkout" and _is_branch_locally_synced(
+                    cfg, branch, check_mirrors=should_sync_mirrors
+                ):
+                    continue
+                print(push_branch_to_bwton(cfg, branch, dry_run=args.dry_run, fetch=fetch_each))
                 if should_sync_mirrors:
                     try:
                         for line in push_branch_to_mirrors(
                             cfg,
                             branch,
                             exclude_remote=args.source_remote,
+                            skip_if_matching_sha=args.from_hook in ("post-merge", "post-rewrite", "post-checkout"),
                             dry_run=args.dry_run,
                         ):
                             print(line)
