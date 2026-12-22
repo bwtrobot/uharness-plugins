@@ -47,5 +47,9 @@
     "onnx-ir",
     "torch",
     "transformers>=4.57.0,<5"
-  ]
+  ],
+  "modelReposBySource": {
+    "modelscope": "Edge0/ark-asr-0.6b-int8-onnx",
+    "huggingface": "Edge0/ark-asr-0.6b-int8-onnx"
+  }
 }

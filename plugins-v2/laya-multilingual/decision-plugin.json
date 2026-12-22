@@ -5,6 +5,10 @@
   "providerEntry": "uharness_laya_provider.worker",
   "modelSlug": "laya-multilingual",
   "modelRepo": "convaiinnovations/laya-multilingual",
+  "modelReposBySource": {
+    "modelscope": "convaiinnovations/laya-multilingual",
+    "huggingface": "convaiinnovations/laya-multilingual"
+  },
   "displayModelName": "Laya Multilingual v2 (Autonomous Wheel)",
   "requestTimeoutMs": 60000,
   "maxLineBytes": 524288,

@@ -206,7 +206,8 @@ def compute_payload_sha256(extension_dir: Path) -> str:
             if suffix == ".whl" and (len(rel.parts) < 2 or rel.parts[0] != "wheels"):
                 raise ValueError(f".whl 仅允许位于 wheels/ 子目录: {rel.as_posix()}")
             rel_paths.append(rel)
-    for relative_path in sorted(rel_paths):
+    # 与 uHarness stream_payload_sha256 一致：按 as_posix() 字典序，避免 Windows Path 大小写不敏感排序分叉。
+    for relative_path in sorted(rel_paths, key=lambda item: item.as_posix()):
         digest.update(relative_path.as_posix().encode("utf-8"))
         digest.update(b"\0")
         with (extension_dir / relative_path).open("rb") as handle:

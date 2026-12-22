@@ -5,6 +5,10 @@
   "providerEntry": "uharness_laya_provider.worker",
   "modelSlug": "laya-0.5-plus",
   "modelRepo": "convaiinnovations/laya",
+  "modelReposBySource": {
+    "modelscope": "convaiinnovations/laya",
+    "huggingface": "convaiinnovations/laya"
+  },
   "displayModelName": "Laya 0.5 Plus v2 (Autonomous Wheel)",
   "requestTimeoutMs": 60000,
   "maxLineBytes": 524288,

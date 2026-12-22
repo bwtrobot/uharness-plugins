@@ -98,6 +98,10 @@ def _v2_package_specs() -> list[dict[str, object]]:
                 "providerEntry": "uharness_laya_provider.worker",
                 "modelSlug": "laya-multilingual",
                 "modelRepo": "convaiinnovations/laya-multilingual",
+                "modelReposBySource": {
+                    "modelscope": "convaiinnovations/laya-multilingual",
+                    "huggingface": "convaiinnovations/laya-multilingual",
+                },
                 "displayModelName": "Laya Multilingual v2 (Autonomous Wheel)",
                 "requestTimeoutMs": 60000,
                 "maxLineBytes": 524288,
@@ -121,6 +125,10 @@ def _v2_package_specs() -> list[dict[str, object]]:
                 "providerEntry": "uharness_laya_provider.worker",
                 "modelSlug": "laya-0.5-plus",
                 "modelRepo": "convaiinnovations/laya",
+                "modelReposBySource": {
+                    "modelscope": "convaiinnovations/laya",
+                    "huggingface": "convaiinnovations/laya",
+                },
                 "displayModelName": "Laya 0.5 Plus v2 (Autonomous Wheel)",
                 "requestTimeoutMs": 60000,
                 "maxLineBytes": 524288,
@@ -144,6 +152,10 @@ def _v2_package_specs() -> list[dict[str, object]]:
                 "providerEntry": "uharness_audio8_provider.asr_worker",
                 "modelSlug": "audio8-asr",
                 "modelRepo": "Edge0/ark-asr-0.6b-int8-onnx",
+                "modelReposBySource": {
+                    "modelscope": "Edge0/ark-asr-0.6b-int8-onnx",
+                    "huggingface": "Edge0/ark-asr-0.6b-int8-onnx",
+                },
                 "displayModelName": "Audio8 / ARK-ASR 0.6B v2 (ONNX INT8)",
                 "requestTimeoutMs": 120000,
                 "maxLineBytes": 524288,
@@ -167,6 +179,10 @@ def _v2_package_specs() -> list[dict[str, object]]:
                 "providerEntry": "uharness_audio8_provider.tts_worker",
                 "modelSlug": "audio8-tts",
                 "modelRepo": "stephvax/audio8-tts-realistic-0.6b-onnx-int4",
+                "modelReposBySource": {
+                    "modelscope": "Edge0/Audio8-TTS-Preview-0.6B-ONNX-INT4",
+                    "huggingface": "stephvax/audio8-tts-realistic-0.6b-onnx-int4",
+                },
                 "displayModelName": "Audio8 TTS 0.6B v2 (ONNX INT4)",
                 "requestTimeoutMs": 120000,
                 "maxLineBytes": 524288,
@@ -314,7 +330,7 @@ def _write_v2_templates(repo_root: Path) -> None:
         (tdir / "README.md").write_text(f"# {name}\n\nUHarness v2 自治能力提供方模板（零散落脚本，代码以独立 wheel 位于 `wheels/`）。\n", encoding="utf-8")
 
 
-def build_all_v2(repo_root: Path, *, index_version: int = 11, valid_days: int = 365, base_url: str = DEFAULT_BASE_URL) -> tuple[Path, Path]:
+def build_all_v2(repo_root: Path, *, index_version: int = 12, valid_days: int = 365, base_url: str = DEFAULT_BASE_URL) -> tuple[Path, Path]:
     v2_root = repo_root / "plugins-v2"
     pkg_root = repo_root / "provider-packages"
     dist_dir = repo_root / "dist"

@@ -47,5 +47,9 @@
     "onnx-ir",
     "torch",
     "transformers>=4.57.0,<5"
-  ]
+  ],
+  "modelReposBySource": {
+    "modelscope": "Edge0/Audio8-TTS-Preview-0.6B-ONNX-INT4",
+    "huggingface": "stephvax/audio8-tts-realistic-0.6b-onnx-int4"
+  }
 }

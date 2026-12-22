@@ -52,5 +52,9 @@
       "multi_step_plan"
     ],
     "promptTemplate": "Classify user request into one System 1 routing decision."
+  },
+  "modelReposBySource": {
+    "modelscope": "convaiinnovations/laya",
+    "huggingface": "convaiinnovations/laya"
   }
 }

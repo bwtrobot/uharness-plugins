@@ -18,10 +18,10 @@
   "mcpServers": [],
   "dependencies": [],
   "integrity": {
-    "sha256": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+    "sha256": "a1e5146bc4f8e0af9807d25659c5f2e653e002326f620d26aa960b4b0b5412bc"
   },
   "signature": {
     "algorithm": "sha256-digest",
-    "value": "bd6ed8ca2c610c1904c1d00753fd0e062a12f030eb6ae3fd2a001889d73ffb4d"
+    "value": "a1e5146bc4f8e0af9807d25659c5f2e653e002326f620d26aa960b4b0b5412bc"
   }
 }
