@@ -9,7 +9,10 @@ import json
 import math
 import os
 from pathlib import Path
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # type: ignore[assignment]
 import struct
 import sys
 from typing import Any, Callable, Mapping
@@ -19,6 +22,8 @@ _SAMPLE_RATE = 16_000
 
 
 def _rss_mb() -> float:
+    if resource is None:
+        return 1.0
     usage = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     divisor = (1024.0 * 1024.0) if sys.platform == "darwin" else 1024.0
     return round(max(1.0, float(usage) / divisor), 2)

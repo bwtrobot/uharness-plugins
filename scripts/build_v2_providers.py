@@ -20,6 +20,7 @@ import zipfile
 from build_index import DEFAULT_BASE_URL, build_repository, pack_extension
 
 _FIXED_ZIP_TIME = (2026, 12, 21, 0, 0, 0)
+_TEXT_WHEEL_SUFFIXES = frozenset({".py", ".json", ".md", ".txt", ".toml", ".cfg", ".ini"})
 
 
 def _record_hash(data: bytes) -> str:
@@ -37,7 +38,10 @@ def build_deterministic_wheel(src_root: Path, dist_name: str, version: str, out_
     for path in sorted(src_root.rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
             continue
-        files.append((path.relative_to(src_root).as_posix(), path.read_bytes()))
+        raw = path.read_bytes()
+        if path.suffix.lower() in _TEXT_WHEEL_SUFFIXES and b"\r\n" in raw:
+            raw = raw.replace(b"\r\n", b"\n")
+        files.append((path.relative_to(src_root).as_posix(), raw))
     metadata = (
         f"Metadata-Version: 2.1\nName: {dist_name}\nVersion: {version}\n"
         "Summary: UHarness autonomous v2 capability provider\nRequires-Python: >=3.11\n"
@@ -61,7 +65,7 @@ def build_deterministic_wheel(src_root: Path, dist_name: str, version: str, out_
 
 def _write_json(path: Path, payload: dict[str, object]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def _base_manifest(ext_id: str, display_name: str, version: str, capability: str) -> dict[str, object]:
@@ -327,7 +331,11 @@ def _write_v2_templates(repo_root: Path) -> None:
         tdir.mkdir(parents=True, exist_ok=True)
         _write_json(tdir / "uharness-extension.json", manifest)
         _write_json(tdir / desc_file, descriptor)
-        (tdir / "README.md").write_text(f"# {name}\n\nUHarness v2 自治能力提供方模板（零散落脚本，代码以独立 wheel 位于 `wheels/`）。\n", encoding="utf-8")
+        (tdir / "README.md").write_text(
+            f"# {name}\n\nUHarness v2 自治能力提供方模板（零散落脚本，代码以独立 wheel 位于 `wheels/`）。\n",
+            encoding="utf-8",
+            newline="\n",
+        )
 
 
 def build_all_v2(repo_root: Path, *, index_version: int = 12, valid_days: int = 365, base_url: str = DEFAULT_BASE_URL) -> tuple[Path, Path]:
@@ -345,7 +353,11 @@ def build_all_v2(repo_root: Path, *, index_version: int = 12, valid_days: int = 
         build_deterministic_wheel(pkg_root / pkg_dir_name, dist_name, pkg_ver, target / "wheels")
         _write_json(target / "uharness-extension.json", spec["manifest"])  # type: ignore[arg-type]
         _write_json(target / str(spec["desc_file"]), spec["descriptor"])  # type: ignore[arg-type]
-        (target / "README.md").write_text(f"# {spec['dir']} (v2)\n\nUHarness v2 自治能力提供方。\n", encoding="utf-8")
+        (target / "README.md").write_text(
+            f"# {spec['dir']} (v2)\n\nUHarness v2 自治能力提供方。\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         manifest, archive_path, artifact_sha = pack_extension(target, dist_dir, expected_kind="plugin")
         v2_entries[str(manifest["extensionId"])] = {
             "manifest": manifest,

@@ -1,0 +1,7 @@
+# 锁定插件源码、清单与描述符统一为 LF 换行，防止 Windows core.autocrlf=true 破坏跨平台 payload SHA-256 一致性。
+* text=auto eol=lf
+*.whl binary
+*.zip binary
+*.onnx binary
+*.safetensors binary
+*.bin binary

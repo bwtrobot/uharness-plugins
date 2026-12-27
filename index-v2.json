@@ -1,7 +1,7 @@
 {
   "indexVersion": 12,
   "capabilitySchemaVersion": 2,
-  "expiresAt": "2027-12-21T15:07:09Z",
+  "expiresAt": "2027-12-26T15:31:37Z",
   "extensions": [
     {
       "manifest": {
@@ -24,15 +24,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "9f3852c34ad978a4ce18fc371cf2b51adb5c300a6acaad0694ca28c93e51ffe5"
+          "sha256": "ec70dc3ec74dbf60064f71a62839a1c353108d61e39377f59b909ee4f0329659"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "9f3852c34ad978a4ce18fc371cf2b51adb5c300a6acaad0694ca28c93e51ffe5"
+          "value": "ec70dc3ec74dbf60064f71a62839a1c353108d61e39377f59b909ee4f0329659"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.2.0.zip",
-      "artifactSha256": "a700622a55e2b2d41289ee1734f7800010f78c6b18675033b5afd032948cd19b"
+      "artifactSha256": "0ead711ad6ddf115d0b1063f5dbd01f9c7c24e9a53787644a272ddc70053c76c"
     },
     {
       "manifest": {
@@ -55,15 +55,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "0ac8adab4c1ddd7a119cd777ed6cd66038ed40e8958ac6f208e68ed1df24f342"
+          "sha256": "e88d9537a627059e105a0432c7c3e0d253dc3a25e7ae6a07435620ac68f8f19b"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "0ac8adab4c1ddd7a119cd777ed6cd66038ed40e8958ac6f208e68ed1df24f342"
+          "value": "e88d9537a627059e105a0432c7c3e0d253dc3a25e7ae6a07435620ac68f8f19b"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.2.0.zip",
-      "artifactSha256": "86b8f88b4d06b3162fad52c41161b42aa968aa43c8851ed45968120ddfa2fffc"
+      "artifactSha256": "785e7e93792e733375cca8bc4f822e499da49a1d90810cd353d190faae8a259b"
     },
     {
       "manifest": {
@@ -98,7 +98,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-asr-realtime-0.1.0.zip",
-      "artifactSha256": "ae3b01d3b1024389eeca9a746bf45003df13bbd2f726905da216cee00c11cba4"
+      "artifactSha256": "9f8c5dfe5923ad501e3a44184b5eec6d1559293cca0c2ebcbd6ae76a5bbc282a"
     },
     {
       "manifest": {
@@ -133,7 +133,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-tts-realtime-0.1.0.zip",
-      "artifactSha256": "29fbc2339ffe2a26d4beacf9897a542cc6deed63bf7b788fc501dd974e6b85e8"
+      "artifactSha256": "1d9d3be6f142b655ad858a38a965b2675cd9987966752266d25ca952cb3f2d98"
     },
     {
       "manifest": {
@@ -161,7 +161,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/funasr-remote-ws-asr-0.1.0.zip",
-      "artifactSha256": "6d1032d781c00e6203e13d32a881d7c764a68fdc9996909a596c8b38fb8e99bc"
+      "artifactSha256": "42b528cf584fcbd1ee5ef0207c37a85980a9cf141db48b930b91d6d0fb01729d"
     },
     {
       "manifest": {
@@ -184,15 +184,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "1fe26bb742a809ecc2316e94d742c315c0505c7acdee179bf9f6b77ef24c0e52"
+          "sha256": "358c772543f68a688e749446bd2882652b22d735609f12072c20b3224e72fdc4"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "1fe26bb742a809ecc2316e94d742c315c0505c7acdee179bf9f6b77ef24c0e52"
+          "value": "358c772543f68a688e749446bd2882652b22d735609f12072c20b3224e72fdc4"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.2.0.zip",
-      "artifactSha256": "7d58465b9300287b05be2e67c5e8e90aab00837388d8a490cd99e5bfb470c25e"
+      "artifactSha256": "922e933b7be981b489690912f535b7c60e6d6c474b8e1fec048930c0c3808f67"
     },
     {
       "manifest": {
@@ -215,15 +215,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "a1e5146bc4f8e0af9807d25659c5f2e653e002326f620d26aa960b4b0b5412bc"
+          "sha256": "5bc2f9faf1dfbd9b1f2626263a0c4ff8c963cba4fba946c7643f819539b85ea5"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "a1e5146bc4f8e0af9807d25659c5f2e653e002326f620d26aa960b4b0b5412bc"
+          "value": "5bc2f9faf1dfbd9b1f2626263a0c4ff8c963cba4fba946c7643f819539b85ea5"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.2.0.zip",
-      "artifactSha256": "3f7f15016c672a5a22e209caa7a9b7b92354a7f8c5777f39abc2e3339517d770"
+      "artifactSha256": "da4a979ac62dfe350a3c4f3b9ea89851d1b369c9bd22ee73e8052b24fa781204"
     },
     {
       "manifest": {
@@ -268,7 +268,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "d7964fb1a09465649a607e865d2779b2b9091961b5ce90b78cd7243de8204ba8"
+      "artifactSha256": "bcab98764bfdb5138d4c98bb4ea2c2a68713f06ed9bad483f573856ee6ba061e"
     },
     {
       "manifest": {
@@ -304,7 +304,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
-      "artifactSha256": "ef008200bdc561ce6e2312ef148dc486da1b7a66415e0dd46e0d80d988cc1fab"
+      "artifactSha256": "270c5d3e65e7f8a01aefb7385c5888c9b2dfe054ddbef7eee10a46fac4a7dc82"
     },
     {
       "manifest": {
@@ -431,7 +431,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.2.0.zip",
-      "artifactSha256": "085d98f15b33410c1f474946d0cf50cfdee778e85609b652a88d6cc44aa98f21"
+      "artifactSha256": "ff87a91fde2ceb081e8fb2d47b9e5710a41af193b000b55ee6df3302ec358eb3"
     },
     {
       "manifest": {
@@ -486,7 +486,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.2.0.zip",
-      "artifactSha256": "36f9e881eec2d8e33fc6a7fa5665fb4c6b21c82d36196c1b4e7fcd322bab76ba"
+      "artifactSha256": "f91bfbfd13cb92366a6b7a3f8191ff36d2b3b47e8c94787ab801514282d5d42f"
     },
     {
       "manifest": {
@@ -561,7 +561,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "e2e5e550106feacc49a6f048e57d0d8488becedde49109abf2338f0fb603e3bd"
+      "artifactSha256": "a22e9d325d543e4c2b9e48cc221ff96611656921585c6eb6738d53640752c010"
     },
     {
       "manifest": {
@@ -589,7 +589,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "8a86d2c311c7dc481fd394b1f64f8587f85e047b1bf971dc15a8301f79524886"
+      "artifactSha256": "922c1d8fbd48cbba8fcec6b724117d93e3ec7b737a0c46d4902acb3fe942dc3d"
     },
     {
       "manifest": {
@@ -626,7 +626,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "265188465ff562e6b881dd91ca175407b03ac1de853d51607063c430b58dde83"
+      "artifactSha256": "7579ceb5c202d269a1aded8aa771e474fff5119c397616f449c12f4f131752de"
     },
     {
       "manifest": {
@@ -649,15 +649,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+          "sha256": "61db70cfca48591bad29e2e9b6b50fb6c34e58289f0c1b0cd4094681dd4d2ac5"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "f23f89576a8a6c52cfff5c4d905a25f2c00207d31ea4744ed840b181fe7a288d"
+          "value": "61db70cfca48591bad29e2e9b6b50fb6c34e58289f0c1b0cd4094681dd4d2ac5"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-asr-dsp-v2-0.1.0.zip",
-      "artifactSha256": "3abc3ec75ffee22e15873004d9a8b526fcb7c681a2cfffd47720f33c87d7eb99"
+      "artifactSha256": "e575840dd88d17f471eba72240b846cd2ee4b274cc7528e9d3438d126bf12e56"
     },
     {
       "manifest": {
@@ -680,15 +680,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+          "sha256": "503b9e376c87039c68dcfbbc67b259c1b76e7e7f8978e3925753680289deb780"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "dd9dfd4eaecb4be1408da7e7474302ebb1f23416d82f65e2a4acb5b5b9ece20e"
+          "value": "503b9e376c87039c68dcfbbc67b259c1b76e7e7f8978e3925753680289deb780"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-decision-rule-v2-0.1.0.zip",
-      "artifactSha256": "2b36e443e83e4d5d93c7e3fad9f9f62640630969535ab5bd7d57304b0c7b7091"
+      "artifactSha256": "55caba11f95f90d62a73a534356f6754654f27bc2d03fb544cb1ee26d82af167"
     },
     {
       "manifest": {
@@ -711,15 +711,15 @@
         "mcpServers": [],
         "dependencies": [],
         "integrity": {
-          "sha256": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+          "sha256": "0cc4c93fc448849e935972358bfc2487322fe2731e4656fc3d58bf02eab8917e"
         },
         "signature": {
           "algorithm": "sha256-digest",
-          "value": "5a042e191f09605985a328e6de4cc4d75307b94086ae991b229ee32c9285aa7f"
+          "value": "0cc4c93fc448849e935972358bfc2487322fe2731e4656fc3d58bf02eab8917e"
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/alt-tts-synth-v2-0.1.0.zip",
-      "artifactSha256": "5d563e93181c6fd6e03e407c3690d99333587607d5a3ee0839f69cef3f768b2b"
+      "artifactSha256": "283d6f812fd38bb5a931300983fee5460ed89f0ef2bcfc73842349a4f2c259f3"
     }
   ]
 }

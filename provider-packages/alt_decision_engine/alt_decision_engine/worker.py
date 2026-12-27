@@ -6,7 +6,10 @@ import argparse
 import json
 import os
 import re
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # type: ignore[assignment]
 import sys
 import time
 from typing import Any, Mapping
@@ -15,6 +18,8 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+|[\u4e00-\u9fff]")
 
 
 def _rss_mb() -> float:
+    if resource is None:
+        return 1.0
     usage = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     divisor = (1024.0 * 1024.0) if sys.platform == "darwin" else 1024.0
     return round(max(1.0, float(usage) / divisor), 2)

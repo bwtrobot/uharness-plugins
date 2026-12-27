@@ -38,6 +38,7 @@ ALLOWED_MANIFEST_FIELDS = frozenset(
         "dependencies",
         "secretHeaders",
         "commands",
+        "companionPages",
         "integrity",
         "signature",
     }
@@ -87,6 +88,7 @@ def validate_manifest(manifest: dict[str, object], *, expected_kind: str | None 
     if unknown:
         raise ValueError(f"清单包含不支持字段: {sorted(unknown)}")
     _validate_secret_headers_and_commands(manifest)
+    _validate_companion_pages(manifest)
     ext_id = manifest.get("extensionId")
     ext_kind = manifest.get("extensionKind")
     version = manifest.get("version")
@@ -123,12 +125,23 @@ def validate_manifest(manifest: dict[str, object], *, expected_kind: str | None 
         _validate_mcp_manifest(ext_id, str(exec_mode), capabilities, schemas, mcp_servers)
 
 
+_RESERVED_COMMANDS = frozenset({"help", "doctor", "compact", "learn", "foxglove"})
+_REGISTERED_SPA_COMPANION_PATHS = frozenset({"/companion/foxglove", "/?view=robotics"})
+_COMPANION_PAGE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_COMPANION_PAGE_FIELDS = frozenset({"pageId", "title", "url", "description"})
+
+
 def _validate_secret_headers_and_commands(manifest: dict[str, object]) -> None:
     ext_id = manifest.get("extensionId")
     sec_headers = manifest.get("secretHeaders")
     if sec_headers is not None:
-        if manifest.get("executionMode") not in {"remote_mcp", "remote_speech"}:
-            raise ValueError(f"{ext_id}: secretHeaders 仅限 remote_mcp 或 remote_speech")
+        exec_mode = manifest.get("executionMode")
+        ext_kind = manifest.get("extensionKind")
+        allowed_sec = exec_mode in {"remote_mcp", "remote_speech"} or (
+            ext_kind == "tool" and exec_mode == "sandboxed_subprocess"
+        )
+        if not allowed_sec:
+            raise ValueError(f"{ext_id}: secretHeaders 仅限 remote_mcp、remote_speech 或 sandboxed_subprocess tool")
         if not isinstance(sec_headers, list) or len(sec_headers) > 8:
             raise ValueError(f"{ext_id}: secretHeaders 最多 8 项")
     cmds = manifest.get("commands")
@@ -136,8 +149,42 @@ def _validate_secret_headers_and_commands(manifest: dict[str, object]) -> None:
         if not isinstance(cmds, list) or len(cmds) > 8:
             raise ValueError(f"{ext_id}: commands 最多 8 项")
         for c in cmds:
-            if not isinstance(c, dict) or not isinstance(c.get("name"), str) or c["name"] in {"help", "doctor", "compact"}:
+            if not isinstance(c, dict) or not isinstance(c.get("name"), str) or c["name"] in _RESERVED_COMMANDS:
                 raise ValueError(f"{ext_id}: 非法或冲突 commands 条目: {c!r}")
+
+
+def _validate_companion_pages(manifest: dict[str, object]) -> None:
+    if "companionPages" not in manifest:
+        return
+    ext_id = manifest.get("extensionId")
+    pages = manifest.get("companionPages")
+    if not isinstance(pages, list) or len(pages) > 8:
+        raise ValueError(f"{ext_id}: companionPages 必须是最多 8 项的对象数组")
+    seen_ids: set[str] = set()
+    for item in pages:
+        if not isinstance(item, dict) or (set(item) - _COMPANION_PAGE_FIELDS):
+            raise ValueError(f"{ext_id}: companionPages 条目字段非法: {item!r}")
+        pid = item.get("pageId")
+        title = item.get("title")
+        url = item.get("url")
+        desc = item.get("description", "")
+        if not isinstance(pid, str) or not _COMPANION_PAGE_ID_RE.fullmatch(pid) or pid in seen_ids:
+            raise ValueError(f"{ext_id}: companionPages.pageId 无效或重复: {pid!r}")
+        seen_ids.add(pid)
+        if not isinstance(title, str) or not title.strip() or len(title.strip()) > 80:
+            raise ValueError(f"{ext_id}: companionPages.title 必须为 1-80 字符")
+        if not isinstance(desc, str) or len(desc.strip()) > 200:
+            raise ValueError(f"{ext_id}: companionPages.description 超出长度上限")
+        if not isinstance(url, str) or not url.strip() or len(url.strip()) > 512 or "\\" in url or any(ch.isspace() for ch in url.strip()):
+            raise ValueError(f"{ext_id}: companionPages.url 格式非法: {url!r}")
+        cleaned_url = url.strip()
+        if cleaned_url.startswith("/"):
+            if cleaned_url not in _REGISTERED_SPA_COMPANION_PATHS:
+                raise ValueError(f"{ext_id}: companionPages 未注册的站内路径: {cleaned_url!r}")
+        else:
+            parsed = urlsplit(cleaned_url)
+            if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname or parsed.username is not None or parsed.password is not None or "*" in parsed.netloc:
+                raise ValueError(f"{ext_id}: companionPages 外部地址非法: {cleaned_url!r}")
 
 
 def _validate_mcp_manifest(
@@ -313,12 +360,34 @@ _ALLOWED_TOOL_CALLBACKS = frozenset(
     {
         "decision.evaluate",
         "host.resources.read",
+        "host.http.request",
+        "host.ws.session",
         "foxglove.image.subscribe",
         "foxglove.odom.subscribe",
         "foxglove.cmd_vel.publish",
         "foxglove.estop",
+        "foxglove.navigation.goal",
+        "foxglove.navigation.cancel",
     }
 )
+
+
+def _validate_outbound_hosts(ext_id: str, raw_hosts: object) -> list[str]:
+    if raw_hosts is None:
+        return []
+    if not isinstance(raw_hosts, list) or len(raw_hosts) > 16:
+        raise ValueError(f"{ext_id}: outboundHosts 必须是最多 16 项的数组")
+    valid: list[str] = []
+    for item in raw_hosts:
+        if not isinstance(item, str) or not item.strip() or any(c.isspace() for c in item.strip()) or "*" in item:
+            raise ValueError(f"{ext_id}: outboundHosts 条目非法: {item!r}")
+        parsed = urlsplit(item.strip())
+        if parsed.scheme.lower() not in {"https", "wss"} or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+            raise ValueError(f"{ext_id}: outboundHosts 仅允许无凭据 https:// 或 wss:// 精确源: {item!r}")
+        if parsed.path not in {"", "/"} or parsed.query or parsed.fragment:
+            raise ValueError(f"{ext_id}: outboundHosts 不得包含路径、查询串或片段: {item!r}")
+        valid.append(item.strip())
+    return valid
 
 
 def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, object]) -> None:
@@ -340,8 +409,11 @@ def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, ob
             if not isinstance(raw_cbs, list) or any(m not in _ALLOWED_TOOL_CALLBACKS for m in raw_cbs):
                 raise ValueError(f"{ext_id}: tool-plugin.json allowedCallbacks 包含未授权方法: {raw_cbs!r}")
         raw_corpus = raw.get("corpusAccess")
-        if raw_corpus is not None and raw_corpus not in {"none", "knowledge_only"}:
+        if raw_corpus is not None and raw_corpus not in {"none", "knowledge_only", "workspace_readonly"}:
             raise ValueError(f"{ext_id}: tool-plugin.json corpusAccess 非法: {raw_corpus!r}")
+        outbound = _validate_outbound_hosts(ext_id, raw.get("outboundHosts"))
+        if manifest.get("secretHeaders") and not outbound:
+            raise ValueError(f"{ext_id}: 声明 secretHeaders 的沙箱 tool 必须在 tool-plugin.json 中配置非空 outboundHosts")
         _validate_runtime_deps(ext_id, raw.get("runtimeDeps") or [], extension_kind="tool", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
     elif kind == "mcp" and (mcp_cfg.exists() or mcp_cfg.is_symlink()):
         if not mcp_cfg.is_file() or mcp_cfg.is_symlink():
@@ -349,6 +421,9 @@ def _validate_tool_or_mcp_descriptor(extension_dir: Path, manifest: dict[str, ob
         raw = json.loads(mcp_cfg.read_text(encoding="utf-8"))
         if not isinstance(raw, dict):
             raise ValueError(f"{ext_id}: mcp-plugin.json 必须是 JSON 对象")
+        raw_mcp_corpus = raw.get("corpusAccess")
+        if raw_mcp_corpus is not None and raw_mcp_corpus not in {"none", "workspace_readonly"}:
+            raise ValueError(f"{ext_id}: mcp-plugin.json corpusAccess 非法: {raw_mcp_corpus!r}")
         _validate_runtime_deps(ext_id, raw.get("runtimeDeps") or [], extension_kind="mcp", wheels_dir=_resolve_wheels_dir(extension_dir, raw))
 
 
@@ -363,7 +438,11 @@ def pack_extension(extension_dir: Path, dist_dir: Path, *, expected_kind: str) -
     payload_sha256 = compute_payload_sha256(extension_dir)
     manifest["integrity"] = {"sha256": payload_sha256}
     manifest["signature"] = {"algorithm": "sha256-digest", "value": payload_sha256}
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
     dist_dir.mkdir(parents=True, exist_ok=True)
     archive_name = f"{manifest['extensionId']}-{manifest['version']}.zip"
@@ -446,7 +525,11 @@ def build_repository(
         "extensions": entries,
     }
     index_path = repo_root / "index.json"
-    index_path.write_text(json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    index_path.write_text(
+        json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     return index_path
 
 

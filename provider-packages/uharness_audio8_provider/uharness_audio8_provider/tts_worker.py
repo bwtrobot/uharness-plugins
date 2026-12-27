@@ -16,14 +16,45 @@ import math
 import os
 from pathlib import Path
 import random
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # type: ignore[assignment]
 import struct
 import sys
 from typing import Any, Callable, Mapping
 import wave
 
 
+def _win32_rss_mb() -> tuple[float, float]:
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class _ProcessMemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        counters = _ProcessMemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        k32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+        if k32.K32GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+            cur = round(max(1.0, float(counters.WorkingSetSize) / (1024.0 * 1024.0)), 2)
+            peak = round(max(cur, float(counters.PeakWorkingSetSize) / (1024.0 * 1024.0)), 2)
+            return cur, peak
+    except Exception:
+        pass
+    return 1.0, 1.0
+
+
 def _rss_mb() -> tuple[float, float]:
+    if resource is None:
+        return _win32_rss_mb() if sys.platform == "win32" else (1.0, 1.0)
     peak_raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     div = (1024.0 * 1024.0) if sys.platform == "darwin" else 1024.0
     peak = round(max(1.0, float(peak_raw) / div), 2)

@@ -1,6 +1,6 @@
 {
   "indexVersion": 12,
-  "expiresAt": "2027-12-21T15:07:09Z",
+  "expiresAt": "2027-12-26T15:31:38Z",
   "extensions": [
     {
       "manifest": {
@@ -31,7 +31,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-asr-0.1.0.zip",
-      "artifactSha256": "6354f8a1fffa7701a85ef7b0298e92dbc941bf697b95bf416ee28da3439eb20d"
+      "artifactSha256": "7f7d7993647d729ba55d1f68c0fe12d4c04408811c9018e3dd5704052b6409b0"
     },
     {
       "manifest": {
@@ -62,7 +62,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/audio8-tts-0.1.0.zip",
-      "artifactSha256": "562db98a74ba54f98c67b39ec9790e6c76de1626d0dc4c8b0d4413dcfc3ae4bf"
+      "artifactSha256": "e7a931da1ddab5a23d523729319cd8958af3941882f71dec8172f8eba65a041a"
     },
     {
       "manifest": {
@@ -97,7 +97,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-asr-realtime-0.1.0.zip",
-      "artifactSha256": "ae3b01d3b1024389eeca9a746bf45003df13bbd2f726905da216cee00c11cba4"
+      "artifactSha256": "fcdfeb0f21b422e52528aa809731150f970f32c67a50d3e1261ea7fa8a8564df"
     },
     {
       "manifest": {
@@ -132,7 +132,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/bailian-qwen-tts-realtime-0.1.0.zip",
-      "artifactSha256": "29fbc2339ffe2a26d4beacf9897a542cc6deed63bf7b788fc501dd974e6b85e8"
+      "artifactSha256": "240a163b1d9875c2dddf40b6890e16aed87987ac529f82982f1829452e234f52"
     },
     {
       "manifest": {
@@ -160,7 +160,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/funasr-remote-ws-asr-0.1.0.zip",
-      "artifactSha256": "6d1032d781c00e6203e13d32a881d7c764a68fdc9996909a596c8b38fb8e99bc"
+      "artifactSha256": "534add2d540e57dadeb4bd453285f90cf0ce40ff26131eb971ecac99378830b6"
     },
     {
       "manifest": {
@@ -191,7 +191,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-0.5-plus-0.1.0.zip",
-      "artifactSha256": "3f24067e47a9b1b87087ff0d154f1c15267cf1fcabd2c8ffc7f723c241bec96c"
+      "artifactSha256": "157720b2cb02dcf616431676793d18f924addca6fb32a70cf478bbcfe5104504"
     },
     {
       "manifest": {
@@ -222,7 +222,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/laya-multilingual-0.1.0.zip",
-      "artifactSha256": "92ebf21f506816ae3bb0ddeaeb1cbffcde9bcc8994dabbd50606589cb0644686"
+      "artifactSha256": "4d13d36384ec5b69dd94b2fda6c08c2308ef807742e4c55d21ddb6948d2a4f96"
     },
     {
       "manifest": {
@@ -267,7 +267,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/calculator-asteval-0.1.0.zip",
-      "artifactSha256": "d7964fb1a09465649a607e865d2779b2b9091961b5ce90b78cd7243de8204ba8"
+      "artifactSha256": "74fed9b36a3858e1e5fcec10cc8dab9fbad420fccc2438165da8751b64fe2b00"
     },
     {
       "manifest": {
@@ -303,7 +303,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/container-host-monitor-0.1.0.zip",
-      "artifactSha256": "ef008200bdc561ce6e2312ef148dc486da1b7a66415e0dd46e0d80d988cc1fab"
+      "artifactSha256": "d0ab82c136c902f916e72c88d92568183e4c57d75b0c2b6398ef2f4ca29cc5e8"
     },
     {
       "manifest": {
@@ -430,7 +430,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/foxglove-robot-bridge-0.2.0.zip",
-      "artifactSha256": "085d98f15b33410c1f474946d0cf50cfdee778e85609b652a88d6cc44aa98f21"
+      "artifactSha256": "53e09d0f07259d24846867cd9776c305b7a9e98f5c64a6d1999dab332d14ed1e"
     },
     {
       "manifest": {
@@ -485,7 +485,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/sag2-knowledge-base-0.2.0.zip",
-      "artifactSha256": "36f9e881eec2d8e33fc6a7fa5665fb4c6b21c82d36196c1b4e7fcd322bab76ba"
+      "artifactSha256": "6552b93c8fbea4aae444681bc2ca521b9dcb7736820655246625c7edbf4b87f6"
     },
     {
       "manifest": {
@@ -560,7 +560,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/mcp-time-stdio-0.1.0.zip",
-      "artifactSha256": "e2e5e550106feacc49a6f048e57d0d8488becedde49109abf2338f0fb603e3bd"
+      "artifactSha256": "75a316013284acd1a78a8e0253d9593bfe8aa86b34db95262049d0d6e09c25ce"
     },
     {
       "manifest": {
@@ -588,7 +588,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/uharness-decision-guide-0.1.0.zip",
-      "artifactSha256": "8a86d2c311c7dc481fd394b1f64f8587f85e047b1bf971dc15a8301f79524886"
+      "artifactSha256": "e5c9082bc05e8445d48f2a3c03b9a583594a8e961914072a07d70ff4cfdb6a97"
     },
     {
       "manifest": {
@@ -625,7 +625,7 @@
         }
       },
       "artifactUrl": "https://raw.githubusercontent.com/bwtrobot/uharness-plugins/main/dist/unitree-open-curtain-0.1.0.zip",
-      "artifactSha256": "265188465ff562e6b881dd91ca175407b03ac1de853d51607063c430b58dde83"
+      "artifactSha256": "57b0d51b2ace2494823e8928f61f29dd5ec2aaffb837812c382b76492278bb9e"
     }
   ]
 }
