@@ -20,24 +20,24 @@ else
   exit 0
 fi
 
-BRANCH_ARGS=""
+set --
 while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
   case "$remote_ref" in
     refs/heads/*)
-      # 删除分支推送（local_sha 为全 0）不触发快照同步。
-      case "$local_sha" in
-        0000000000000000000000000000000000000000) continue ;;
-      esac
-      branch="${remote_ref#refs/heads/}"
-      BRANCH_ARGS="$BRANCH_ARGS --branch $branch"
+      set -- "$@" --branch "${remote_ref#refs/heads/}"
+      ;;
+    refs/tags/*)
+      set -- "$@" --tag "${remote_ref#refs/tags/}"
       ;;
   esac
 done
 
-[ -z "$BRANCH_ARGS" ] && exit 0
+[ "$#" -eq 0 ] && exit 0
 
-# shellcheck disable=SC2086
-if ! "$PY" "$REPO_ROOT/scripts/sync_bwton.py" --repo-root "$REPO_ROOT" push --from-hook pre-push --source-remote "$REMOTE_NAME" $BRANCH_ARGS; then
+if ! "$PY" "$REPO_ROOT/scripts/sync_bwton.py" --repo-root "$REPO_ROOT" push --from-hook pre-push --source-remote "$REMOTE_NAME" "$@"; then
   STRICT="$(git config --bool --get bwton.strictPush 2>/dev/null || printf 'false')"
   if [ "$STRICT" = "true" ]; then
     echo "[bwton-sync] bwton.strictPush=true，已阻止本次 ${REMOTE_NAME} 推送。" >&2
